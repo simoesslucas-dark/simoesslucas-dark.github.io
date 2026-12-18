@@ -39,7 +39,7 @@ p{margin:0}
 .logo{display:flex;align-items:center;gap:10px;font:700 20px var(--tit);text-decoration:none;letter-spacing:-.02em}
 .logo svg{width:30px;height:30px}
 .nav nav{display:flex;gap:4px;margin:0 auto}
-.nav nav a{padding:10px 14px;border-radius:999px;text-decoration:none;font-size:15px;color:var(--fumaca)}
+.nav nav a{white-space:nowrap;padding:10px 14px;border-radius:999px;text-decoration:none;font-size:15px;color:var(--fumaca)}
 .nav nav a:hover{color:var(--nevoa)}
 .botao{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:600 16px var(--txt);text-decoration:none;border:1px solid var(--lc);background:transparent;color:var(--nevoa);cursor:pointer;transition:background .16s,transform .16s,border-color .16s}
 .botao:hover{border-color:var(--nevoa)}
@@ -99,12 +99,44 @@ p{margin:0}
 .slot{aspect-ratio:1;display:grid;place-items:center}
 .slot .sym{width:62%;height:62%}
 .tem3d .slot .sym{visibility:hidden}
+/* Umbra Core: o eclipse vivo da ferramenta fica parado na tela enquanto as seis etapas do pensamento passam */
+.core{position:relative;height:calc(var(--n)*70svh + 100svh)}
+.core .fixo{position:sticky;top:0;height:100svh;max-width:1240px;margin:0 auto;padding:84px max(5vw,20px) 32px;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(20px,4vw,64px);align-items:center}
+.core .rotulo{margin-bottom:16px}
+.core h2{font-size:clamp(32px,4vw,52px)}
+.pcs{position:relative;margin-top:clamp(24px,4svh,44px);min-height:190px}
+.pc{position:absolute;inset:0 0 auto;opacity:0;transform:translateY(14px);transition:opacity .45s,transform .6s var(--curva);pointer-events:none}
+.pc.on{opacity:1;transform:none;pointer-events:auto}
+.pc .pn{font:500 14px var(--mono);color:var(--verm);letter-spacing:.02em}
+.pc h3{font-size:clamp(24px,2.4vw,32px);margin:10px 0 12px}
+.pc p{color:var(--fumaca);max-width:46ch;font-size:clamp(16px,1.4vw,18px)}
+.trilha{display:flex;gap:6px;margin-top:20px;max-width:340px}
+.trilha i{flex:1;height:3px;border-radius:3px;background:var(--linha);transition:background .4s}
+.trilha i.on{background:var(--verm)}
+.core-nota{margin-top:22px;font-size:14px;color:var(--lc);max-width:52ch}
+.core-palco{position:relative;height:min(80svh,700px)}
+.core-palco::before{content:"";position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,rgba(255,42,61,.16),transparent 68%);filter:blur(30px)}
+.core-dial{position:absolute;inset:0;margin:auto;height:min(100%,540px);max-width:100%;aspect-ratio:1;overflow:visible}
+.cd-eclipse,.cd-coroa,.cd-halo{transition:opacity .2s}
+.core-palco .slot{position:absolute;left:50%;top:50%;translate:-50% -50%;width:clamp(120px,34%,230px)}
+.menos-core .core{height:auto}
+.menos-core .core .fixo{position:relative;height:auto}
+.menos-core .pc{position:relative;opacity:1;transform:none;margin-bottom:22px}
+@media (max-width:900px){
+  .core .fixo{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-content:start;gap:0;padding-top:76px}
+  .core-palco{order:-1;height:38svh;margin:0 -5vw}
+  .core h2{font-size:clamp(26px,7vw,34px)}
+  .pcs{margin-top:16px;min-height:170px}
+  .pc h3{font-size:22px;margin:6px 0 8px}
+  .core-nota{display:none}
+}
 /* a ideia */
 .cartao{background:var(--pf);border:1px solid var(--linha);border-radius:28px;padding:clamp(28px,4vw,56px)}
-.ideia .cartao{margin-top:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,4vw,64px);align-items:center}
+.ideia .cartao{margin-top:48px;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,3vw,40px);align-items:center}
+.ideia .cartao p{max-width:760px}
 .ideia .cartao p{font-size:clamp(18px,1.7vw,21px);line-height:1.55}
 .ideia .cartao p b{font-weight:600}
-.etapas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.etapas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .etapas a{display:flex;flex-direction:column;gap:14px;height:100%;padding:20px 16px;border-radius:18px;background:var(--painel);border:1px solid var(--linha);text-decoration:none;transition:border-color .16s}
 .etapas a:hover{border-color:var(--lc)}
 .etapas svg{width:44px;height:44px}
@@ -300,16 +332,16 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--linha);paddi
 
 <header class="nav">
   <a class="logo" href="#topo" aria-label="Umbra, voltar ao topo"><svg aria-hidden="true"><use href="#s-umbra"/></svg><span>Umbra</span></a>
-  <nav aria-label="Seções"><a href="#sorge">Ferramentas</a><a href="#ligacao">Como se ligam</a><a href="#plano">Plano</a><a href="#perguntas">Perguntas</a><a href="#entrar">Já sou assinante</a></nav>
+  <nav aria-label="Seções"><a href="#core">Umbra Core</a><a href="#ideia">Ferramentas</a><a href="#plano">Plano</a><a href="#perguntas">Perguntas</a><a href="#entrar">Já sou assinante</a></nav>
   <a class="botao peq vermelho" href="#plano">Garantir vaga</a>
 </header>
 
 <main id="topo">
   <section class="hero">
     <span class="pilula"><svg aria-hidden="true"><use href="#s-umbra"/></svg>Turma fundadora · 80 vagas</span>
-    <h1 aria-label="Pare de adivinhar o que vai dar view."><span class="t" aria-hidden="true"><span class="l"><span>Pare de adivinhar</span></span></span><span class="linha2" aria-hidden="true"><span class="digita" data-txt="o que vai dar view.">o que vai dar view.</span><span class="cursor"></span></span></h1>
-    <p class="apoio">A Umbra é o kit de quem faz canal dark: o Sorge acha o nicho que está explodindo, o Minos julga e prepara cada vídeo, e o Cerebi põe todos os canais num painel só.</p>
-    <div class="acoes"><a class="botao vermelho" href="#plano">Quero minha vaga</a><a class="botao" href="#sorge">Ver funcionando</a></div>
+    <h1 aria-label="Você escolhe o nicho. A Umbra pensa o canal."><span class="t" aria-hidden="true"><span class="l"><span>Você escolhe o nicho.</span></span></span><span class="linha2" aria-hidden="true"><span class="digita" data-txt="A Umbra pensa o canal.">A Umbra pensa o canal.</span><span class="cursor"></span></span></h1>
+    <p class="apoio">O Umbra Core estudou os canais dark que mais crescem e entrega o seu pronto para nascer: conceito, nome com @ livre, identidade e a fórmula dos títulos. Depois, cada ferramenta da esteira faz a sua parte.</p>
+    <div class="acoes"><a class="botao vermelho" href="#plano">Quero minha vaga</a><a class="botao" href="#core">Ver o Core pensando</a></div>
     <div class="cena"><div class="ecl" data-par="hero"></div><div class="slot" data-slot="umbra"><svg class="sym" aria-hidden="true"><use href="#s-umbra"/></svg></div></div>
   </section>
 
@@ -324,13 +356,34 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--linha);paddi
     </div>
   </section>
 
+  <section class="core" id="core" aria-labelledby="core-t" style="--n:6">
+    <div class="fixo">
+      <div class="core-txt">
+        <p class="rotulo"><b>Umbra Core</b> · o cérebro da esteira</p>
+        <h2 class="t" id="core-t"><span class="l"><span>Ele estuda o que deu certo.</span></span><span class="l"><span>Você só aprova.</span></span></h2>
+        <div class="pcs" aria-live="polite">
+          <article class="pc on"><span class="pn">01 · Estuda</span><h3>Os canais que já explodiram</h3><p>Uma biblioteca de canais dark de sucesso, que a equipe amplia todo mês: títulos, thumbs, duração, ritmo e identidade.</p></article>
+          <article class="pc"><span class="pn">02 · Entende</span><h3>O padrão, não o acaso</h3><p>O que se repete em todos os que deram certo vira regra. O estilo de um canal só fica de fora.</p></article>
+          <article class="pc"><span class="pn">03 · Pensa</span><h3>O conceito do seu canal</h3><p>Promessa, público e ponto de vista, fechados antes do primeiro vídeo.</p></article>
+          <article class="pc"><span class="pn">04 · Nomeia</span><h3>Nome com @ livre</h3><p>Propõe nomes, confere cada @ no YouTube e só mostra os que estão livres.</p></article>
+          <article class="pc"><span class="pn">05 · Desenha</span><h3>A identidade</h3><p>Símbolo, paleta e a regra da thumb, tudo saindo do conceito.</p></article>
+          <article class="pc"><span class="pn">06 · Entrega</span><h3>Pronto para a esteira</h3><p>A ficha do canal, a fórmula dos títulos e os primeiros vídeos planejados seguem para a esteira: você modela com o Sorge ou vai direto para a Anima, que chega na 2ª fase.</p></article>
+        </div>
+        <div class="trilha" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="core-nota">Em cada etapa, você aprova ou pede um ajuste com uma frase. O Core pensa com o Claude da sua conta: alguns dólares por canal, pagos direto à Anthropic.</p>
+      </div>
+      <div class="core-palco" aria-hidden="true"><svg class="core-dial" viewBox="-110 -110 220 220"></svg><div class="slot" data-slot="core"><svg class="sym" aria-hidden="true"><use href="#s-umbra"/></svg></div></div>
+    </div>
+  </section>
+
   <section class="band ideia" id="ideia">
     <div class="box">
       <h2 class="t"><span class="l"><span>Cada etapa do canal</span></span><span class="l"><span>numa ferramenta feita para ela.</span></span></h2>
       <div class="cartao">
-        <p>A Umbra divide o trabalho em <b>quatro etapas</b> e dá a cada uma a sua ferramenta. Elas seguem a ordem do trabalho, passam o resultado de uma para a outra e moram no mesmo endereço, com um login só.</p>
+        <p>A Umbra divide o trabalho em <b>cinco etapas</b> e dá a cada uma a sua ferramenta. Elas seguem a ordem do trabalho, passam o resultado de uma para a outra e moram no mesmo endereço, com um login só.</p>
         <ol class="etapas">
-          <li><a href="#sorge"><svg aria-hidden="true"><use href="#s-sorge"/></svg><b>Encontrar</b><span>O Sorge acha o nicho que está crescendo.</span></a></li>
+          <li><a href="#core"><svg aria-hidden="true"><use href="#s-umbra"/></svg><b>Fundar</b><span>O Umbra Core cria o canal do zero: conceito, nome e identidade.</span></a></li>
+          <li><a href="#sorge"><svg aria-hidden="true"><use href="#s-sorge"/></svg><b>Encontrar</b><span>O Sorge acha o nicho e os vídeos para modelar.</span></a></li>
           <li><a href="#cerebi"><svg class="largo" aria-hidden="true"><use href="#s-cerebi"/></svg><b>Organizar</b><span>O Cerebi cuida dos canais e da fila.</span></a></li>
           <li><a href="#anima"><svg aria-hidden="true"><use href="#s-anima"/></svg><b>Criar</b><span>A Anima faz o vídeo a partir de uma referência. Chega na 2ª fase.</span></a></li>
           <li><a href="#minos"><svg aria-hidden="true"><use href="#s-minos"/></svg><b>Conferir</b><span>O Minos julga antes de publicar.</span></a></li>
@@ -442,7 +495,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--linha);paddi
       <div>
         <h2 class="t"><span class="l"><span>Uma ferramenta</span></span><span class="l"><span>entrega para a outra.</span></span></h2>
         <ol class="ordem">
-          <li><b>Sorge</b> acha o nicho e passa para o Cerebi.</li>
+          <li>O <b>Umbra Core</b>, no centro, cria o canal. O <b>Sorge</b> traz os vídeos para modelar, ou você segue direto para a Anima.</li>
           <li><b>Cerebi</b> põe o canal e a fila de vídeos em ordem.</li>
           <li><b>Anima</b> cria cada vídeo da fila a partir de uma referência.</li>
           <li><b>Minos</b> confere o vídeo e devolve nota, título e tags.</li>
@@ -462,6 +515,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--linha);paddi
           <h3>Umbra Fundador</h3>
           <p class="apoio">Tudo o que já está no ar, num login só, com as atualizações de cada semana.</p>
           <ul class="inclui">
+            <li><svg aria-hidden="true"><use href="#s-umbra"/></svg><div><b>Umbra Core</b><span>Canal novo do zero (conceito, nome com @ livre, identidade e ficha) e a régua do canal que você já tem. Usa o seu Claude.</span></div></li>
             <li><svg aria-hidden="true"><use href="#s-sorge"/></svg><div><b>Sorge</b><span>Radar, Caçada, Dossiê e Viabilidade</span></div></li>
             <li><svg aria-hidden="true"><use href="#s-minos"/></svg><div><b>Minos</b><span>Nota, título, descrição, tags e envio ao canal</span></div></li>
             <li><svg class="largo" aria-hidden="true"><use href="#s-cerebi"/></svg><div><b>Cerebi</b><span>Canais, fila de vídeos, números e cofre de senhas</span></div></li>
@@ -489,11 +543,11 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--linha);paddi
     <div class="box">
       <h2 class="t"><span class="l"><span>Perguntas frequentes</span></span></h2>
       <div class="faq">
-        <details><summary>Preciso instalar alguma coisa?</summary><p>Não. Sorge, Minos e Cerebi rodam no navegador, no computador ou no celular. Só a Anima, quando chegar, será um aplicativo para Windows.</p></details>
-        <details><summary>Tem algum custo além da assinatura?</summary><p>Não. O Sorge usa a sua chave grátis da API do YouTube e o Minos, a sua chave grátis do Gemini. As boas-vindas de cada ferramenta ensinam a criar em poucos minutos.</p></details>
+        <details><summary>Preciso instalar alguma coisa?</summary><p>Não. Umbra, Sorge, Minos e Cerebi rodam no navegador, no computador ou no celular. Só a Anima, quando chegar, será um aplicativo para Windows.</p></details>
+        <details><summary>Tem algum custo além da assinatura?</summary><p>Só quando você cria um canal. O Sorge usa a sua chave grátis da API do YouTube e o Minos, a sua chave grátis do Gemini. Para criar um canal, a Umbra pensa com o Claude da sua conta: a chave da API da Anthropic é paga à parte, direto à Anthropic, e cada canal novo usa alguns dólares. Você define um limite de gasto por mês no painel da Anthropic e nunca passa dele. As boas-vindas de cada ferramenta ensinam a criar as chaves em poucos minutos.</p></details>
         <details><summary>Por que o Google mostra um aviso quando eu entro?</summary><p>A Umbra está em verificação no Google. Até terminar, o Google pode mostrar um aviso de app em verificação: é só continuar. Nesse período, o Minos envia os vídeos como privados e você muda para público no YouTube Studio com um clique.</p></details>
-        <details><summary>Por qual ferramenta eu começo?</summary><p>Pelo Sorge, se você ainda procura um nicho. Pelo Cerebi, se já tem canais e quer pôr a rotina em ordem. Pelo Minos, se já tem vídeos prontos e quer saber o que melhorar antes de publicar.</p></details>
-        <details><summary>Os meus dados ficam com vocês?</summary><p>Não. Canais, chaves e senhas ficam no seu próprio navegador; o cofre do Cerebi é protegido por uma senha mestra que só você conhece. O vídeo do Minos vai só para o Gemini, com a sua chave. O servidor da Umbra guarda apenas o seu e-mail e a situação da assinatura.</p></details>
+        <details><summary>Por qual ferramenta eu começo?</summary><p>Pelo Umbra Core, se vai criar um canal do zero. Pelo Sorge, se ainda procura um nicho ou vídeos para modelar. Pelo Cerebi, se já tem canais e quer pôr a rotina em ordem. Pelo Minos, se já tem vídeos prontos e quer saber o que melhorar antes de publicar.</p></details>
+        <details><summary>Os meus dados ficam com vocês?</summary><p>Não. Canais, chaves e senhas ficam no seu próprio navegador; o cofre do Cerebi é protegido por uma senha mestra que só você conhece. O vídeo do Minos vai só para o Gemini, com a sua chave. Ao criar um canal, a sua chave do Claude fica no seu navegador: o servidor da Umbra usa a chave só durante cada pedido e não guarda nem registra. O servidor da Umbra guarda apenas o seu e-mail e a situação da assinatura.</p></details>
         <details><summary>Comprei com um e-mail e uso outro no Google. E agora?</summary><p>Escreva para contato@umbradark.com.br com os dois e-mails que a gente ajusta.</p></details>
         <details><summary>Como cancelo? E a garantia?</summary><p>Pela Cakto, quando quiser; o acesso continua até o fim do período já pago. Nos primeiros 7 dias, você pede o reembolso integral, sem precisar explicar.</p></details>
         <details><summary>O preço de fundador vale para sempre?</summary><p>Vale enquanto a sua assinatura continuar ativa. Quando a turma de 80 vagas fechar, o preço sobe para quem chegar depois.</p></details>
@@ -561,6 +615,11 @@ const SYM={
   sorge:{vb:'-64 -64 128 128',g:'<circle r="36.5" fill="none" stroke="#f5f5f5" stroke-width="25"/><circle r="10.5" fill="#ff2a3d"/>'},
   anima:{vb:'-10 -10 120 120',g:'<g transform="rotate(-35 50 50)"><circle cx="50" cy="50" r="42" fill="#07060b" stroke="#ff2a3d" stroke-width="6"/><path d="M50 5A45 45 0 0 0 50 95A22.5 22.5 0 0 0 50 50A22.5 22.5 0 0 1 50 5Z" fill="#ece6f3"/></g>'},
   minos:{vb:'-10 -10 120 120',g:'<path d="M8 74C9 52 6 30 1 6C14 22 26 44 31 60H69C74 44 86 22 99 6C94 30 91 52 92 74Z" fill="#ece6f3"/><rect x="4" y="80" width="92" height="12" rx="2" fill="#ece6f3"/><circle cx="50" cy="38" r="9" fill="#ff2a3d"/>'},
+  c1:{vb:'-10 -10 120 120',g:'<rect x="4" y="14" width="42" height="30" rx="7" fill="#ece6f3"/><rect x="54" y="14" width="42" height="30" rx="7" fill="#ece6f3" opacity=".45"/><rect x="4" y="56" width="42" height="30" rx="7" fill="#ece6f3" opacity=".45"/><rect x="54" y="56" width="42" height="30" rx="7" fill="#ff2a3d"/><path d="M70 63L83 71L70 79Z" fill="#07060b"/>'},
+  c2:{vb:'-10 -10 120 120',g:'<rect x="6" y="62" width="16" height="30" rx="4" fill="#ece6f3" opacity=".45"/><rect x="30" y="46" width="16" height="46" rx="4" fill="#ece6f3" opacity=".7"/><rect x="54" y="30" width="16" height="62" rx="4" fill="#ece6f3"/><rect x="78" y="8" width="16" height="84" rx="4" fill="#ff2a3d"/>'},
+  c4:{vb:'-10 -10 120 120',g:'<circle cx="50" cy="50" r="16" fill="none" stroke="#ece6f3" stroke-width="10"/><path d="M66 34V57C66 69 84 69 86 54C89 30 72 10 50 10C28 10 10 28 10 50C10 72 28 90 50 90C59 90 67 88 74 83" fill="none" stroke="#ece6f3" stroke-width="10" stroke-linecap="round"/><circle cx="88" cy="84" r="8" fill="#ff2a3d"/>'},
+  c5:{vb:'-10 -10 120 120',g:'<circle cx="40" cy="40" r="32" fill="#ece6f3"/><circle cx="64" cy="64" r="30" fill="#ff2a3d" stroke="#07060b" stroke-width="7"/>'},
+  c6:{vb:'-10 -10 120 120',g:'<circle cx="50" cy="50" r="42" fill="none" stroke="#ece6f3" stroke-width="8"/><path d="M42 33L69 50L42 67Z" fill="#ff2a3d" stroke="#ff2a3d" stroke-width="6" stroke-linejoin="round"/>'},
   cerebi:{vb:'20 0 260 130',g:'<defs><radialGradient id="cb-ir"><stop offset="0" stop-color="#ff6a78"/><stop offset=".55" stop-color="#e3102a"/><stop offset="1" stop-color="#7a0412"/></radialGradient><clipPath id="cb-c"><path d="M44.5 65C86 28.08 104 28.08 145.5 65C104 99.84 86 99.84 44.5 65Z"/></clipPath><g id="cb-o"><path d="M44.5 65C86 28.08 104 28.08 145.5 65C104 99.84 86 99.84 44.5 65Z" fill="#fff4f2" stroke="#ff2a3d" stroke-width="3.4" stroke-linejoin="round"/><g clip-path="url(#cb-c)"><circle cx="95" cy="65" r="24.7" fill="url(#cb-ir)"/><circle cx="95" cy="65" r="15.3" fill="none" stroke="#3d0007" stroke-width="3.2"/><circle cx="95" cy="65" r="6.7" fill="#14000a"/><circle cx="87.1" cy="56.1" r="3.2" fill="#fff" opacity=".9"/></g></g></defs><use href="#cb-o"/><use href="#cb-o" x="110"/>'}
 };
 document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute" aria-hidden="true">'+Object.entries(SYM).map(([k,s])=>`<symbol id="s-${k}" viewBox="${s.vb}">${s.g}</symbol>`).join('')+'</svg>');
@@ -625,8 +684,35 @@ function liga(t){t=Math.max(0,t);const k=Math.floor(t/2.2)%4,p=(t%2.2)/2.2,a=PTS
   nos.forEach((n,i)=>n.classList.toggle('ativo',i===k));ordem.forEach((li,i)=>li.classList.toggle('ativo',i===k))}
 if(menos)ordem.forEach(li=>li.classList.add('ativo'));
 
+/* Umbra Core: o mesmo bloco cromado chega aqui, cresce e vira a cada etapa mostrando um símbolo novo.
+   Atrás dele, um eclipse sutil muda de fase a cada etapa: a lua desliza sobre o sol até o eclipse total,
+   quando sobra só o anel vermelho. O canal nasce no fim. */
+let coreK=0,coreKT=0;
+const CORE=['c1','c2','umbra','c4','c5','c6'];
+(function(){
+  const sec=document.getElementById('core');if(!sec)return;
+  const pcs=qa(sec,'.pc'),tr=qa(sec,'.trilha i'),N=pcs.length,dial=q(sec,'.core-dial');
+  dial.innerHTML='<defs><radialGradient id="cd-sol" cx="46%" cy="54%"><stop offset="0" stop-color="#ff5a68"/><stop offset=".55" stop-color="#ff2a3d"/><stop offset="1" stop-color="#b3101f"/></radialGradient>'+
+    '<radialGradient id="cd-lua" cx="38%" cy="62%" r="75%"><stop offset="0" stop-color="#15101d"/><stop offset=".75" stop-color="#07060b"/></radialGradient>'+
+    '<filter id="cd-bl" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="9"/></filter></defs>'+
+    '<g class="cd-eclipse"><circle class="cd-halo" r="64" fill="#ff2a3d" filter="url(#cd-bl)"/><circle r="62" fill="url(#cd-sol)"/>'+
+    '<circle class="cd-coroa" r="63.4" fill="none" stroke="#ff7482" stroke-width="1.1"/><circle class="cd-lua" r="60.6" fill="url(#cd-lua)"/></g>';
+  const ecl=q(dial,'.cd-eclipse'),halo=q(dial,'.cd-halo'),coroa=q(dial,'.cd-coroa'),lua=q(dial,'.cd-lua');
+  const DX=.83,DY=-.55;let ph=0,atual=-1;
+  function fase(f){const d=48*Math.pow(1-clamp(f/(N-1)),1.25),tot=clamp(1-d/6);
+    lua.setAttribute('cx',(DX*d).toFixed(2));lua.setAttribute('cy',(DY*d).toFixed(2));
+    coroa.style.opacity=tot;halo.style.opacity=.22+.3*tot;ecl.style.opacity=.55+.35*tot}
+  if(menos){html.classList.add('menos-core');tr.forEach(i=>i.classList.add('on'));fase(N-1)}
+  function etapa(){if(menos)return;const r=sec.getBoundingClientRect(),total=r.height-innerHeight,p=clamp(-r.top/Math.max(1,total)),x=p*N;
+    let k=0;for(let b=1;b<N;b++)k+=io3(clamp((x-b+.24)/.48));coreKT=k;ph+=(k-ph)*.1;fase(ph);
+    const i=Math.min(N-1,Math.floor(x*.999));
+    if(i!==atual){atual=i;pcs.forEach((el,n)=>el.classList.toggle('on',n===i));tr.forEach((el,n)=>el.classList.toggle('on',n<=i))}}
+  (function vigia(){etapa();requestAnimationFrame(vigia)})();
+})();
+
 /* o ícone 3D: um bloco grafite cromado que vai de lugar em lugar e troca de símbolo de lado */
-const slots=[...document.querySelectorAll('[data-slot]')];
+const slots=[...document.querySelectorAll('[data-slot]')],CI=slots.findIndex(s=>s.dataset.slot==='core');
+const secCore=document.getElementById('core'),SEQ=slots.flatMap(s=>s.dataset.slot==='core'?CORE:[s.dataset.slot]);
 function textura(k){return new Promise(res=>{const s=SYM[k],[,,w,h]=s.vb.split(' ').map(Number),img=new Image();
   img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=512;const f=Math.min(400/w,400/h);c.getContext('2d').drawImage(img,256-w*f/2,256-h*f/2,w*f,h*f);res(c)};
   img.onerror=()=>res(null);img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${s.vb}" width="${w*4}" height="${h*4}">${s.g}</svg>`)})}
@@ -667,13 +753,18 @@ function quadro(agora){
   if(figViva&&!menos)liga((agora-fig._t0)/1000);
   if(desenha){const mid=innerHeight/2,rs=slots.map(s=>s.getBoundingClientRect()),c=rs.map(b=>b.top+b.height/2);
     let i=0;while(i<slots.length-1&&c[i+1]<=mid)i++;
-    const fica=innerHeight*.2,j=Math.min(i+1,slots.length-1),p=j>i&&c[i]<mid?clamp((mid-c[i]-fica)/Math.max(1,c[j]-c[i]-2*fica)):0,e=io3(p);
-    const ka=slots[i].dataset.slot,kb=slots[j].dataset.slot,par=i%2===0;
+    const fica=innerHeight*(i===CI?0:.2);let j=Math.min(i+1,slots.length-1),p=j>i&&c[i]<mid?clamp((mid-c[i]-fica)/Math.max(1,c[j]-c[i]-2*fica)):0;
+    if(CI>=0){const rc=secCore.getBoundingClientRect();if(rc.top<=1&&rc.bottom>=innerHeight-1){i=CI;j=Math.min(CI+1,slots.length-1);p=0}}
+    const e=io3(p);
+    /* cada parada é uma "posição" de giro; no Core o bloco ganha seis posições, uma por etapa */
+    coreK+=(coreKT-coreK)*.14;const base=n=>n<CI?n:n===CI?CI+coreK:n+CORE.length-1;
+    const R=lerp(base(i),base(j),e),m=Math.floor(R+1e-6),fr=R-m,kA=SEQ[Math.min(m,SEQ.length-1)],kB=SEQ[Math.min(m+1,SEQ.length-1)],par=m%2===0;
     const tt=(agora-t0)/1000,ip=clamp((tt-.35)/1.8),ie=1-Math.pow(1-ip,3);px+=(tx-px)*.06;py+=(ty-py)*.06;
-    const sz=lerp(rs[i].width,rs[j].width,e)*(1-.3*Math.sin(Math.PI*p))*(.35+.65*ie);
-    desenha({a:par?ka:kb,b:par?kb:ka,x:lerp(rs[i].left+rs[i].width/2,rs[j].left+rs[j].width/2,e),
+    const noCore=i===CI&&e===0,vira=noCore?Math.sin(Math.PI*fr):0;
+    const sz=lerp(rs[i].width,rs[j].width,e)*(1-.3*Math.sin(Math.PI*p))*(1-.08*vira)*(.35+.65*ie);
+    desenha({a:par?kA:kB,b:par?kB:kA,x:lerp(rs[i].left+rs[i].width/2,rs[j].left+rs[j].width/2,e),
       y:lerp(c[i],c[j],e)+(1-ie)*160+Math.sin(tt*1.2)*4,s:sz,
-      ry:Math.PI*(i+e)+(1-ie)*Math.PI*4+px*.35+Math.sin(tt*.6)*.12,rx:py*.25+Math.sin(tt*.8)*.06,rz:Math.sin(Math.PI*p)*.25})}}
+      ry:Math.PI*R+(1-ie)*Math.PI*4+px*.35+Math.sin(tt*.6)*.12,rx:py*.25+Math.sin(tt*.8)*.06+vira*.18,rz:Math.sin(Math.PI*p)*.25-vira*.12})}}
 requestAnimationFrame(quadro);
 
 /* abertura da marca: ponto → anel → sol → eclipse → olhos → nome; sai abrindo um círculo sobre a página */
