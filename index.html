@@ -304,6 +304,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--linha);paddi
 }
 @media (max-width:420px){.tela{padding:16px}.item{padding:10px}.nota-g{width:76px;height:76px}.logo span{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.yt-attr{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:14px;color:var(--fumaca);border-top:1px solid var(--linha);padding-top:14px}.yt-attr .yt{color:var(--nevoa);font-weight:500}.yt-attr a{color:inherit}
 </style>
 </head>
 <body>
@@ -544,10 +545,10 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--linha);paddi
       <h2 class="t"><span class="l"><span>Perguntas frequentes</span></span></h2>
       <div class="faq">
         <details><summary>Preciso instalar alguma coisa?</summary><p>Não. Umbra, Sorge, Minos e Cerebi rodam no navegador, no computador ou no celular. Só a Anima, quando chegar, será um aplicativo para Windows.</p></details>
-        <details><summary>Tem algum custo além da assinatura?</summary><p>Só quando você cria um canal. O Sorge usa a sua chave grátis da API do YouTube e o Minos, a sua chave grátis do Gemini. Para criar um canal, a Umbra pensa com o Claude da sua conta: a chave da API da Anthropic é paga à parte, direto à Anthropic, e cada canal novo usa alguns dólares. Você define um limite de gasto por mês no painel da Anthropic e nunca passa dele. As boas-vindas de cada ferramenta ensinam a criar as chaves em poucos minutos.</p></details>
+        <details><summary>Tem algum custo além da assinatura?</summary><p>Só quando você cria um canal. O Sorge e o Cerebi só pedem o login do Google, e o Minos usa a sua chave grátis do Gemini. Para criar um canal, a Umbra pensa com o Claude da sua conta: a chave da API da Anthropic é paga à parte, direto à Anthropic, e cada canal novo usa alguns dólares. Você define um limite de gasto por mês no painel da Anthropic e nunca passa dele. As boas-vindas de cada ferramenta ensinam a criar as chaves em poucos minutos.</p></details>
         <details><summary>Por que o Google mostra um aviso quando eu entro?</summary><p>A Umbra está em verificação no Google. Até terminar, o Google pode mostrar um aviso de app em verificação: é só continuar. Nesse período, o Minos envia os vídeos como privados e você muda para público no YouTube Studio com um clique.</p></details>
         <details><summary>Por qual ferramenta eu começo?</summary><p>Pelo Umbra Core, se vai criar um canal do zero. Pelo Sorge, se ainda procura um nicho ou vídeos para modelar. Pelo Cerebi, se já tem canais e quer pôr a rotina em ordem. Pelo Minos, se já tem vídeos prontos e quer saber o que melhorar antes de publicar.</p></details>
-        <details><summary>Os meus dados ficam com vocês?</summary><p>Não. Canais, chaves e senhas ficam no seu próprio navegador; o cofre do Cerebi é protegido por uma senha mestra que só você conhece. O vídeo do Minos vai só para o Gemini, com a sua chave. Ao criar um canal, a sua chave do Claude fica no seu navegador: o servidor da Umbra usa a chave só durante cada pedido e não guarda nem registra. O servidor da Umbra guarda apenas o seu e-mail e a situação da assinatura.</p></details>
+        <details><summary>Os meus dados ficam com vocês?</summary><p>Não. Canais e chaves ficam no seu próprio navegador, e o que vem do YouTube é apagado em até 30 dias. O cofre do Cerebi não guarda senhas e é protegido por uma senha mestra que só você conhece. O vídeo do Minos vai só para o Gemini, com a sua chave. Ao criar um canal, a sua chave do Claude fica no seu navegador: o servidor da Umbra usa a chave só durante cada pedido e não guarda nem registra. O servidor da Umbra guarda apenas o seu e-mail e a situação da assinatura.</p></details>
         <details><summary>Comprei com um e-mail e uso outro no Google. E agora?</summary><p>Escreva para contato@umbradark.com.br com os dois e-mails que a gente ajusta.</p></details>
         <details><summary>Como cancelo? E a garantia?</summary><p>Pela Cakto, quando quiser; o acesso continua até o fim do período já pago. Nos primeiros 7 dias, você pede o reembolso integral, sem precisar explicar.</p></details>
         <details><summary>O preço de fundador vale para sempre?</summary><p>Vale enquanto a sua assinatura continuar ativa. Quando a turma de 80 vagas fechar, o preço sobe para quem chegar depois.</p></details>
@@ -590,6 +591,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--linha);paddi
   <div class="pe">
     <a class="logo" href="#topo"><svg aria-hidden="true"><use href="#s-umbra"/></svg>Umbra</a>
     <nav aria-label="Rodapé"><a href="#plano">Plano</a><a href="#perguntas">Perguntas</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a><a href="mailto:contato@umbradark.com.br">contato@umbradark.com.br</a></nav>
+    <p class="yt-attr"><span class="yt">Sorge, Minos e Cerebi usam os <b>Serviços de API do YouTube</b>.</span><span>Ao usar, você concorda com os <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">Termos de Serviço do YouTube</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidade do Google</a> · <a href="privacidade.html">Nossa Política de Privacidade</a></span></p>
     <span>© 2026 Umbra · Lucas Simões Santiago de Carvalho · CPF 097.554.904-93</span>
   </div>
   <div class="gigante" aria-hidden="true"><div class="ecl"></div><p>Umbra<i>.</i></p></div>
@@ -830,3 +832,4 @@ else{
 </script>
 </body>
 </html>
+
