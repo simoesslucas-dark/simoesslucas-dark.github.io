@@ -86,6 +86,36 @@ ol.passos b{font-weight:600} ol.passos code{font:13px var(--mono);background:var
 .nota-nivel{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:4px}
 .erro-link{display:inline-flex;margin-top:8px}
 .marcas-nota{font-size:12px;color:var(--muted);margin-top:22px}
+h2.secao{font-size:15px;font-family:var(--sans);font-weight:500;color:var(--muted);letter-spacing:.02em;margin:26px 0 12px;text-transform:uppercase}
+.servico .marca.ic{display:flex;align-items:center;justify-content:center;background:var(--panel2);border:1px solid var(--line2);border-radius:9px}
+.abas{display:flex;gap:6px;margin:4px 0 12px;flex-wrap:wrap}
+.abas button{font:500 14px var(--sans);color:var(--muted);background:var(--bg);border:1px solid var(--line2);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:2px}
+.abas button small{font-size:12px;color:var(--muted);font-weight:400}
+.abas button[aria-selected=true]{color:var(--ink);border-color:var(--red);background:var(--red-soft)}
+.abas button .sv{width:7px;height:7px;border-radius:50%;display:inline-block;margin-left:6px;background:transparent;vertical-align:middle}
+.abas button .sv.ok{background:var(--ok)}
+.passa{font-size:13px;color:var(--muted);margin-top:8px}
+.campos2{display:grid;gap:8px}
+/* plano */
+.opcoes{display:grid;gap:10px;margin:10px 0 16px}
+.opcao{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;cursor:pointer}
+.opcao:has(input:checked){border-color:var(--red);background:var(--red-soft)}
+.opcao input{margin-top:4px;accent-color:var(--red);width:18px;height:18px;flex:none}
+.opcao b{display:block}.opcao span{color:var(--muted);font-size:14px}
+select{background:var(--bg);border:1px solid var(--line2);color:var(--ink);border-radius:10px;padding:0 12px;min-height:46px;font:inherit;width:100%}
+.regua{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+.regra{display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:14px}
+.regra .ic{width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;font-size:12px;font-weight:700}
+.regra.ok .ic{background:var(--ok-soft);color:var(--ok)}.regra.falha .ic{background:var(--red-soft);color:#ff8592}
+.titulo-item{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}
+.titulo-item:first-child{border-top:0}.titulo-item small{display:block;color:var(--muted);font-size:12px}
+.thumbc{background:var(--bg);border:1px solid var(--line2);border-radius:12px;padding:14px;display:grid;gap:6px}
+.thumbc .tx{font:700 26px/1.1 var(--title);letter-spacing:-.02em;text-transform:uppercase}
+.ajuste{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.ajuste:first-of-type{border-top:0}.ajuste .chip{align-self:start}
+.ajuste .de{color:var(--muted)}.ajuste .para::before{content:'→ ';color:var(--red)}
+.bloco-rot{padding:8px 0;border-top:1px solid var(--line)}.bloco-rot .tela{color:var(--muted);font-size:13px;margin-top:2px}
+.dupla{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:16px}
 
 /* raio-X */
 .linha{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -121,6 +151,7 @@ pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);borde
     </a>
     <nav class="menu" aria-label="Anima">
       <button type="button" data-tela="raiox">Raio-X</button>
+      <button type="button" data-tela="plano">Plano</button>
       <button type="button" data-tela="chaves"><span class="ponto" id="m-ponto"></span>Chaves</button>
     </nav>
   </div>
@@ -132,14 +163,15 @@ pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);borde
   <section id="tela-chaves" class="oculto" aria-labelledby="t-chaves">
     <div class="cab">
       <h1 id="t-chaves">Conecte suas chaves<span class="dot">.</span></h1>
-      <p class="muted">A Anima usa o Claude e o Gemini com a sua própria conta. Você paga direto a eles, só pelo que usar, e vê o custo antes de cada raio-X.</p>
+      <p class="muted">A Anima usa as suas próprias contas: Claude e Gemini para o raio-X e o roteiro, uma voz e a Cloudflare para produzir o vídeo. Você paga direto a cada serviço, só pelo que usar, e vê o custo antes.</p>
     </div>
 
     <div class="confia">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5fd38a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-      <p><b>Suas chaves ficam salvas só neste navegador.</b> A Umbra não guarda suas chaves: elas só acompanham cada pedido que você faz ao Claude e ao Gemini.</p>
+      <p><b>Suas chaves ficam salvas só neste navegador.</b> A Umbra não guarda suas chaves: elas só acompanham cada pedido que você faz a cada serviço.</p>
     </div>
 
+    <h2 class="secao">Para o raio-X e o roteiro</h2>
     <div class="grade">
       <!-- Claude -->
       <div class="cartao" id="c-claude">
@@ -181,12 +213,79 @@ pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);borde
       </div>
     </div>
 
+
+    <h2 class="secao">Para produzir o vídeo</h2>
+    <div class="grade">
+      <!-- Voz -->
+      <div class="cartao" id="c-voz">
+        <div class="servico"><span class="marca ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ece6f3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><div><h2>Voz</h2><small>basta uma das duas</small></div></div>
+        <p class="uso">Narra o roteiro. Nos vídeos curtos a Anima usa a ElevenLabs, que tem a melhor qualidade. Nos longos usa o Dark Planner, que libera cerca de 15 áudios por dia de qualquer duração e poupa seus créditos da ElevenLabs. Com só uma conectada, ela faz tudo.</p>
+        <div class="abas" role="tablist" aria-label="Serviço de voz">
+          <button type="button" role="tab" id="a-eleven" aria-selected="true" aria-controls="p-eleven">ElevenLabs<span class="sv" id="sv-eleven"></span><small>recomendada · vídeos curtos</small></button>
+          <button type="button" role="tab" id="a-dark" aria-selected="false" aria-controls="p-dark">Dark Planner<span class="sv" id="sv-dark"></span><small>vídeos longos</small></button>
+        </div>
+        <div role="tabpanel" id="p-eleven" aria-labelledby="a-eleven">
+          <label class="muted" for="k-eleven" style="font-size:13px">Chave de API da ElevenLabs</label>
+          <div class="campo" style="margin-top:6px"><input id="k-eleven" type="password" placeholder="sk_…" autocomplete="off" spellcheck="false"><button class="btn" type="button" data-ver="k-eleven" aria-label="Mostrar a chave">Ver</button></div>
+          <div class="estado" id="e-eleven" aria-live="polite"></div>
+          <details class="como">
+            <summary>Como pegar minha chave</summary>
+            <ol class="passos">
+              <li>Abra <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener">API Keys</a> na ElevenLabs (entre com sua conta).</li>
+              <li>Clique em <b>Create API Key</b> e dê o nome <code>Anima</code>.</li>
+              <li>Nas permissões, deixe ligadas <b>Text to Speech</b>, <b>Sound Effects</b> e <b>User: Read</b>. A leitura do usuário deixa a Anima mostrar quantos caracteres você ainda tem.</li>
+              <li>Copie a chave, que começa com <code>sk_</code>, e cole aqui. Ela só aparece uma vez.</li>
+            </ol>
+            <p class="nota-nivel"><b>Grátis ou pago?</b> No plano grátis a API só usa as vozes padrão e tem poucos caracteres por mês. Para as vozes da biblioteca e vídeos toda semana, é preciso um plano pago. Um vídeo de 10 minutos usa cerca de 10 mil caracteres.</p>
+          </details>
+        </div>
+        <div role="tabpanel" id="p-dark" aria-labelledby="a-dark" class="oculto">
+          <label class="muted" for="k-dark" style="font-size:13px">Chave de API do Dark Planner</label>
+          <div class="campo" style="margin-top:6px"><input id="k-dark" type="password" placeholder="dpk_…" autocomplete="off" spellcheck="false"><button class="btn" type="button" data-ver="k-dark" aria-label="Mostrar a chave">Ver</button></div>
+          <div class="estado" id="e-dark" aria-live="polite"></div>
+          <details class="como">
+            <summary>Como pegar minha chave</summary>
+            <ol class="passos">
+              <li>Entre na sua conta em <a href="https://app.darkplanner.com.br" target="_blank" rel="noopener">app.darkplanner.com.br</a>.</li>
+              <li>Abra <b>Documentação API</b> e depois <b>Minha chave</b>.</li>
+              <li>Gere a chave. Cada conta tem uma chave ativa por vez: se você gerar outra, a antiga para de funcionar.</li>
+              <li>Copie a chave, que começa com <code>dpk_</code>, e cole aqui.</li>
+            </ol>
+            <p class="nota-nivel"><b>Qual plano?</b> A API vem nos planos pagos do Dark Planner. Os áudios por dia são os do seu plano, os mesmos que você usa no painel deles.</p>
+          </details>
+        </div>
+      </div>
+
+      <!-- Imagens -->
+      <div class="cartao" id="c-cf">
+        <div class="servico"><span class="marca ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ece6f3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg></span><div><h2>Imagens</h2><small>Cloudflare Workers AI, na sua conta grátis</small></div></div>
+        <p class="uso">Gera por IA só o que faltar. Antes, a Anima desenha por código e usa fotos livres com crédito.</p>
+        <div class="campos2">
+          <div><label class="muted" for="k-cf" style="font-size:13px">Token da API</label>
+          <div class="campo" style="margin-top:6px"><input id="k-cf" type="password" placeholder="cole o token" autocomplete="off" spellcheck="false"><button class="btn" type="button" data-ver="k-cf" aria-label="Mostrar o token">Ver</button></div></div>
+          <div><label class="muted" for="k-cfconta" style="font-size:13px">Account ID</label>
+          <div class="campo" style="margin-top:6px"><input id="k-cfconta" type="text" placeholder="32 letras e números" autocomplete="off" spellcheck="false"></div></div>
+        </div>
+        <div class="estado" id="e-cf" aria-live="polite"></div>
+        <details class="como">
+          <summary>Como pegar o token e o Account ID</summary>
+          <ol class="passos">
+            <li>Crie uma conta grátis na <a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener">Cloudflare</a> (ou entre na sua).</li>
+            <li>Abra <a href="https://dash.cloudflare.com/profile/api-tokens" target="_blank" rel="noopener">API Tokens</a> e clique em <b>Create Token</b>.</li>
+            <li>Escolha o modelo pronto <b>Workers AI</b> (<b>Use template</b>), avance e clique em <b>Create Token</b>. Copie o token: ele só aparece uma vez.</li>
+            <li>Volte ao painel inicial e abra <b>Workers AI</b> (ou <b>Workers &amp; Pages</b>): o <b>Account ID</b> fica na coluna da direita. Copie também.</li>
+          </ol>
+          <p class="nota-nivel"><b>Grátis.</b> A cota diária da Cloudflare dá para cerca de 100 imagens por dia, e volta todo dia. Se acabar no meio de um vídeo, a Anima segue com desenho por código e fotos livres.</p>
+        </details>
+        <p class="passa">A Cloudflare não aceita pedidos direto do navegador. Por isso o token passa pelo servidor da Umbra só para chegar a ela, e não é gravado.</p>
+      </div>
+    </div>
     <div class="acoes">
       <button class="btn pri" type="button" id="b-salvar">Salvar e testar</button>
       <button class="btn" type="button" id="b-apagar">Apagar as chaves deste navegador</button>
       <span class="muted" style="font-size:13px">O teste não gasta crédito.</span>
     </div>
-    <p class="marcas-nota">Claude é marca da Anthropic. Gemini é marca do Google. A Umbra não é afiliada a nenhuma das duas.</p>
+    <p class="marcas-nota">Claude é marca da Anthropic. Gemini é marca do Google. ElevenLabs, Dark Planner e Cloudflare são marcas dos seus donos. A Umbra não é afiliada a nenhuma delas.</p>
   </section>
 
   <!-- ============ RAIO-X ============ -->
@@ -211,6 +310,34 @@ pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);borde
       <div id="confirmar" class="oculto linha" style="margin-top:8px"><span id="estimativa"></span><button class="btn pri" type="button" id="b-profundo">Fazer o raio-X profundo</button></div>
       <div id="r-profundo"></div>
     </div>
+  </section>
+
+  <!-- ============ PLANO ============ -->
+  <section id="tela-plano" class="oculto" aria-labelledby="t-plano">
+    <div class="cab">
+      <h1 id="t-plano">Plano do vídeo<span class="dot">.</span></h1>
+      <p class="muted">A Anima junta o raio-X do vídeo de referência com a régua do seu canal e escreve o plano: tema, títulos, thumb, partes e roteiro. Você vê o custo antes.</p>
+    </div>
+    <div class="cartao" id="pl-ref" style="margin-bottom:16px"></div>
+    <div class="cartao">
+      <h2 style="margin-bottom:12px">Canal</h2>
+      <div id="pl-sem-canal" class="vazio oculto"><span>Você ainda não tem um canal criado no Umbra Core. O plano segue a régua do canal: crie o canal primeiro.</span><a class="btn pri" href="/criar/">Criar canal no Umbra Core</a></div>
+      <div id="pl-com-canal">
+        <label class="muted" for="pl-canal" style="font-size:13px">Para qual canal é este vídeo?</label>
+        <div style="margin-top:6px"><select id="pl-canal"></select></div>
+        <div class="regua" id="pl-regua"></div>
+        <h3 style="margin-top:18px">Como modelar</h3>
+        <div class="opcoes" role="radiogroup" aria-label="Como modelar">
+          <label class="opcao"><input type="radio" name="pl-modo" value="regua" checked><div><b>Seguir a régua do canal</b><span>Recomendado. Duração, público, temas e o que o canal nunca faz são regras fixas. Título e thumb seguem a fórmula do canal. Você vê a lista do que mudou por causa da régua.</span></div></label>
+          <label class="opcao"><input type="radio" name="pl-modo" value="referencia"><div><b>Copiar o vídeo de referência</b><span>Segue a duração, a estrutura, o título e a thumb do vídeo de referência, com conteúdo novo. O que fugir da régua do canal aparece como aviso.</span></div></label>
+        </div>
+        <label class="muted" for="pl-ideia" style="font-size:13px">Ideia de tema (opcional)</label>
+        <div class="linha" style="margin-top:6px"><input type="text" id="pl-ideia" placeholder="Deixe vazio e a Anima escolhe o melhor tema dentro da régua"></div>
+        <div class="linha" style="margin-top:16px"><span id="pl-est" class="muted"></span><button class="btn pri" type="button" id="b-plano">Montar o plano</button></div>
+        <div class="barra"><i id="p-plano"></i></div><div class="passo" id="e-plano"></div>
+      </div>
+    </div>
+    <div id="r-plano"></div>
   </section>
 </main>
 
@@ -951,6 +1078,103 @@ new Anthropic({ apiKey, dangerouslyAllowBrowser: true });
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
+<script>/* anima-plano.js */
+/* Anima · plano do vídeo pela régua do canal + testes das contas de voz e de imagem.
+   Os canais vêm de localStorage["umbra.canais"], que só o Umbra Core escreve: aqui a Anima só lê.
+   Precisa de anima-claude.js carregado antes. */
+(function (raiz) {
+  'use strict';
+  const API = raiz.ANIMA_API || 'https://anima-api.umbradark.com.br';
+  const ELEVEN = raiz.ANIMA_ELEVEN_BASE || 'https://api.elevenlabs.io';
+  const DARK = raiz.ANIMA_DARK_BASE || 'https://app.darkplanner.com.br';
+  const passe = () => localStorage.getItem('umbra_acesso') || '';
+  const chave = q => localStorage.getItem('anima.chave.' + q) || '';
+
+  // ---------- canais do Umbra Core ----------
+  function canais() {
+    let x = null;
+    try { x = JSON.parse(localStorage.getItem('umbra.canais') || 'null'); } catch (e) { return []; }
+    const lista = Array.isArray(x) ? x : x && Array.isArray(x.canais) ? x.canais : x && typeof x === 'object' ? Object.values(x) : [];
+    return lista.filter(c => c && typeof c === 'object' && c.id && c.ficha && typeof c.ficha === 'object');
+  }
+
+  // ---------- último raio-X (para o plano) ----------
+  const palavrasPorMinuto = (falas, dur) => {
+    const p = (falas || []).filter(f => !f.som).reduce((t, f) => t + String(f.texto || '').split(/\s+/).filter(Boolean).length, 0);
+    return p > 30 && dur > 30 ? Math.round(p / (dur / 60)) : null;
+  };
+  function guardarRaiox(r) { try { localStorage.setItem('anima.raiox.ultimo', JSON.stringify({ ...r, em: new Date().toISOString() })); } catch (e) {} }
+  function ultimoRaiox() { try { return JSON.parse(localStorage.getItem('anima.raiox.ultimo') || 'null'); } catch (e) { return null; } }
+
+  async function postar(caminho, corpo, h = {}) {
+    return fetch(API + caminho, { method: 'POST', headers: { 'content-type': 'application/json', 'x-umbra-acesso': passe(), ...h }, body: JSON.stringify(corpo) });
+  }
+  const erroDe = async r => { const j = await r.json().catch(() => ({})); return Object.assign(new Error(j.erro || ('Erro ' + r.status)), j); };
+
+  function corpoPlano(d) {
+    const r = d.raiox || {};
+    return { canal: d.canal, modo: d.modo, ideia: d.ideia || '', lingua: d.lingua || 'português do Brasil', ppm: r.ppm || null,
+      raiox: { texto: r.texto, ficha: r.ficha || null, partes: r.partes || null, duracao_s: r.duracao_s || null } };
+  }
+  async function estimar(d) { const r = await postar('/plano/estimar', corpoPlano(d)); if (!r.ok) throw await erroDe(r); return r.json(); }
+
+  // o Worker repassa o streaming do Claude; aqui o SDK junta, e o Worker confere as regras duras no fechamento
+  async function montar(d, op = {}) {
+    const p = op.aoProgredir || (() => {}), corpo = corpoPlano(d);
+    const r = await postar('/plano', corpo, { 'x-claude-chave': chave('claude') });
+    if (!r.ok) throw await erroDe(r);
+    let letras = 0;
+    const msg = await AnimaClaude.juntar(r, t => { letras += t.length; p('escrevendo', { letras }); });
+    if (msg.stop_reason === 'refusal') throw new Error('O Claude recusou este pedido.');
+    if (msg.stop_reason === 'max_tokens') throw new Error('O plano ficou longo demais. Tente de novo.');
+    const texto = msg.content.filter(c => c.type === 'text').map(c => c.text).join('');
+    const f = await postar('/plano/fechar', { texto, canal: corpo.canal, modo: corpo.modo, ppm: corpo.ppm, usos: [msg.usage || {}] });
+    const fim = await f.json();
+    if (!f.ok || fim.erro) throw new Error(fim.erro || 'O plano não fechou.');
+    const salvo = { ...fim, canal: { id: d.canal.id, nome: d.canal.nome, arroba: d.canal.arroba, regua_versao: d.canal.ficha && d.canal.ficha.versao || null },
+      modo: corpo.modo, referencia: { link: (d.raiox || {}).link || null, tecnica: ((d.raiox || {}).ficha || {}).tecnica || null }, criado_em: new Date().toISOString() };
+    try { localStorage.setItem('anima.plano.ultimo', JSON.stringify(salvo)); } catch (e) {}
+    return salvo;
+  }
+
+  // ---------- testes das contas (sem gastar crédito) ----------
+  async function testarEleven(k) {
+    try {
+      const r = await fetch(ELEVEN + '/v1/user/subscription', { headers: { 'xi-api-key': k } });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok) return { ok: true, plano: j.tier || null, restam: Math.max(0, (j.character_limit || 0) - (j.character_count || 0)), limite: j.character_limit || 0, renova: j.next_character_count_reset_unix || null };
+      const st = (j.detail && j.detail.status) || '';
+      if (st === 'missing_permissions') return { ok: true, aviso: 'sem_leitura' };
+      if (r.status === 401 || st === 'invalid_api_key') return { ok: false, motivo: 'recusada' };
+      if (r.status === 429) return { ok: true, aviso: 'limite' };
+      return { ok: null, motivo: 'sem_conexao' };
+    } catch (e) { return { ok: null, motivo: 'sem_conexao' }; }
+  }
+  async function testarDark(k) {
+    try {
+      const r = await fetch(DARK + '/api/v1/audio/usage', { headers: { 'X-API-Key': k } });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok) return { ok: true, plano: j.plan_type || null, restam: j.remaining, limite: j.limit, max_caracteres: j.max_characters_per_audio, pode: j.can_generate !== false };
+      if (r.status === 401) return { ok: false, motivo: 'recusada' };
+      if (r.status === 403) return { ok: false, motivo: 'plano' };
+      if (r.status === 429) return { ok: true, aviso: 'limite' };
+      return { ok: null, motivo: 'sem_conexao' };
+    } catch (e) { return { ok: null, motivo: 'sem_conexao' }; }
+  }
+  // a API da Cloudflare não libera o navegador: o Worker da Umbra só repassa o teste, sem guardar o token
+  async function testarCloudflare(token, conta) {
+    try {
+      const r = await postar('/imagem/testar', {}, { 'x-cf-token': token, 'x-cf-conta': conta });
+      const j = await r.json().catch(() => ({}));
+      if (r.status === 401 || r.status === 403) return { ok: null, motivo: j.fora_do_plano ? 'fora_do_plano' : 'sem_passe' };
+      return r.ok ? j : { ok: null, motivo: 'sem_conexao' };
+    } catch (e) { return { ok: null, motivo: 'sem_conexao' }; }
+  }
+
+  raiz.AnimaPlano = { canais, guardarRaiox, ultimoRaiox, palavrasPorMinuto, estimar, montar, testarEleven, testarDark, testarCloudflare };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
 <script>
 (function () {
   'use strict';
@@ -959,21 +1183,25 @@ new Anthropic({ apiKey, dangerouslyAllowBrowser: true });
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const mmss = s => { s = Math.max(0, Math.round(+s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
-  const K = { claude: 'anima.chave.claude', gemini: 'anima.chave.gemini' };
+  const K = { claude: 'anima.chave.claude', gemini: 'anima.chave.gemini', eleven: 'anima.chave.eleven', dark: 'anima.chave.dark', cf: 'anima.chave.cf', cfconta: 'anima.chave.cfconta' };
+  const br = v => (+v).toFixed(2).replace('.', ',');
+  const milhar = v => Math.round(+v || 0).toLocaleString('pt-BR');
   const tem = q => !!localStorage.getItem(K[q]);
 
   // ---------- telas ----------
   function tela(t) {
-    for (const x of ['chaves', 'raiox']) $('tela-' + x).classList.toggle('oculto', x !== t);
+    for (const x of ['chaves', 'raiox', 'plano']) $('tela-' + x).classList.toggle('oculto', x !== t);
+    if (t === 'plano') telaPlano();
     document.querySelectorAll('nav.menu button[data-tela]').forEach(b => b.dataset.tela === t ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
     history.replaceState(null, '', '#' + t);
   }
-  document.querySelectorAll('[data-tela]').forEach(b => b.addEventListener('click', () => tela(b.dataset.tela)));
+  document.addEventListener('click', e => { const b = e.target.closest('[data-tela]'); if (b) { e.preventDefault(); tela(b.dataset.tela); window.scrollTo(0, 0); } });
   function atualizarMenu() {
     const n = (tem('claude') ? 1 : 0) + (tem('gemini') ? 1 : 0);
     $('m-ponto').className = 'ponto ' + (n === 2 ? 'ok' : 'falta');
     $('m-ponto').title = n === 2 ? 'Chaves conectadas' : 'Faltam chaves';
     $('sem-chaves').classList.toggle('oculto', n === 2);
+    $('sv-eleven').className = 'sv' + (tem('eleven') ? ' ok' : ''); $('sv-dark').className = 'sv' + (tem('dark') ? ' ok' : '');
   }
 
   // ---------- chaves ----------
@@ -986,6 +1214,22 @@ new Anthropic({ apiKey, dangerouslyAllowBrowser: true });
       if (k.startsWith('AIza')) return 'Esta é uma chave do Gemini. Cole no campo do Gemini.';
       if (!k.startsWith('sk-ant-')) return 'Essa não parece uma chave do Claude. Ela começa com sk-ant-.';
       if (k.length < 40) return 'A chave parece cortada. Copie de novo, inteira.';
+    } else if (q === 'eleven') {
+      if (k.startsWith('sk-ant-')) return 'Esta é uma chave do Claude. Cole no campo do Claude.';
+      if (k.startsWith('AIza')) return 'Esta é uma chave do Gemini. Cole no campo do Gemini.';
+      if (k.startsWith('dpk_')) return 'Esta é a chave do Dark Planner. Cole na aba Dark Planner.';
+      if (!/^sk_[A-Za-z0-9]{20,}$/.test(k) && !/^[a-f0-9]{32}$/.test(k)) return 'Essa não parece uma chave da ElevenLabs. Ela começa com sk_.';
+    } else if (q === 'dark') {
+      if (k.startsWith('sk_')) return 'Esta é uma chave da ElevenLabs. Cole na aba ElevenLabs.';
+      if (k.startsWith('sk-ant-') || k.startsWith('AIza')) return 'Esta é a chave de outro serviço. A do Dark Planner começa com dpk_.';
+      if (!k.startsWith('dpk_')) return 'Essa não parece uma chave do Dark Planner. Ela começa com dpk_.';
+      if (k.length < 16) return 'A chave parece cortada. Copie de novo, inteira.';
+    } else if (q === 'cf') {
+      if (/^(sk-ant-|sk_|AIza|dpk_)/.test(k)) return 'Esta é a chave de outro serviço. Aqui vai o token da Cloudflare.';
+      if (/^[a-f0-9]{32}$/i.test(k)) return 'Isso parece o Account ID. Cole no campo Account ID, e aqui o token.';
+      if (k.length < 30) return 'O token parece cortado. Copie de novo, inteiro.';
+    } else if (q === 'cfconta') {
+      if (!/^[a-f0-9]{32}$/i.test(k)) return 'O Account ID tem 32 letras e números (de 0 a 9 e de a a f). Copie de novo.';
     } else {
       if (k.startsWith('sk-ant-')) return 'Esta é uma chave do Claude. Cole no campo do Claude.';
       if (!/^AIza[0-9A-Za-z_-]{35}$/.test(k)) return k.startsWith('AIza') ? 'A chave parece cortada. Copie de novo, inteira.' : 'Essa não parece uma chave do Gemini. Ela começa com AIza.';
@@ -1006,36 +1250,80 @@ new Anthropic({ apiKey, dangerouslyAllowBrowser: true });
   }
   const MSG = {
     claude: { recusada: 'O Claude não aceitou esta chave. Confira se copiou inteira ou crie outra.', sem_permissao: 'Esta chave não tem permissão para usar o Claude. Crie outra em Chaves de API.' },
-    gemini: { recusada: 'O Google não aceitou esta chave. Confira se copiou inteira ou crie outra.', sem_permissao: 'Esta chave não tem permissão para o Gemini.', api_desligada: 'A API do Gemini está desligada neste projeto. Crie a chave pelo AI Studio, que já liga a API.' }
+    gemini: { recusada: 'O Google não aceitou esta chave. Confira se copiou inteira ou crie outra.', sem_permissao: 'Esta chave não tem permissão para o Gemini.', api_desligada: 'A API do Gemini está desligada neste projeto. Crie a chave pelo AI Studio, que já liga a API.' },
+    eleven: { recusada: 'A ElevenLabs não aceitou esta chave. Confira se copiou inteira ou crie outra.' },
+    dark: { recusada: 'O Dark Planner não aceitou esta chave. Confira se copiou inteira ou gere outra em Minha chave.', plano: 'O Dark Planner aceitou a conta, mas não liberou a API: o plano não inclui API, a assinatura está inativa ou a chave chegou ao limite de aparelhos. Confira no Dark Planner.' },
+    cf: { recusado: 'A Cloudflare não aceitou este token. Confira se copiou inteiro ou crie outro.', sem_permissao: 'O token vale, mas não tem a permissão do Workers AI. Crie o token pelo modelo pronto Workers AI.',
+      conta_ou_permissao: 'O token vale, mas não abre o Workers AI desta conta. Confira o Account ID e se o token foi criado pelo modelo Workers AI.', conta_formato: 'O Account ID tem 32 letras e números.', sem_token: 'Cole o token.' }
   };
+  // mensagens de sucesso com o que cada serviço contou sobre a conta
+  function okVoz(q, r) {
+    if (q === 'eleven') {
+      if (r.aviso === 'sem_leitura') return ['aviso', 'Chave aceita, mas sem a permissão User: Read. A Anima narra normalmente; só não consegue mostrar quantos caracteres você tem.'];
+      if (r.aviso === 'limite') return ['aviso', 'Chave aceita. A ElevenLabs pediu uma pausa agora; tente em alguns minutos.'];
+      return [r.restam > 0 ? 'ok' : 'aviso', `Chave aceita${r.plano ? ' · plano ' + r.plano : ''}. ${r.restam > 0 ? `Restam ${milhar(r.restam)} caracteres este mês.` : 'Os caracteres deste mês acabaram.'}`];
+    }
+    if (r.aviso === 'limite') return ['aviso', 'Chave aceita. O Dark Planner pediu uma pausa agora; tente em um minuto.'];
+    if (!r.pode || r.restam === 0) return ['aviso', `Chave aceita${r.plano ? ' · plano ' + r.plano : ''}, mas os áudios de hoje acabaram. Eles voltam amanhã.`];
+    return ['ok', `Chave aceita${r.plano ? ' · plano ' + r.plano : ''}. ${r.restam} de ${r.limite} áudios livres hoje${r.max_caracteres ? `, até ${milhar(r.max_caracteres / 1000)} mil caracteres por áudio` : ''}.`];
+  }
   async function conferirChave(q) {
     const i = $('k-' + q), nova = i.value.trim();
     const k = nova || localStorage.getItem(K[q]) || '';
     if (!k) { estado(q, '', ''); return; }
     const f = formato(q, k); if (f) { estado(q, 'erro', f); return; }
     estado(q, 'girando', 'Testando a chave…');
-    const r = q === 'claude' ? await AnimaClaude.testar(k) : await testarGemini(k);
+    const r = q === 'claude' ? await AnimaClaude.testar(k) : q === 'gemini' ? await testarGemini(k) : q === 'eleven' ? await AnimaPlano.testarEleven(k) : await AnimaPlano.testarDark(k);
     if (r.ok === false) { estado(q, 'erro', MSG[q][r.motivo] || 'A chave não foi aceita.'); return; }
     localStorage.setItem(K[q], k); i.value = '';
     if (r.ok === null) estado(q, 'aviso', 'Salva, mas não deu para testar agora (sem conexão). A Anima testa de novo no primeiro uso.');
+    else if (q === 'eleven' || q === 'dark') { const [t, x] = okVoz(q, r); estado(q, t, x); }
     else if (r.aviso === 'limite') estado(q, 'aviso', 'Chave aceita. Sua conta está no limite de pedidos agora; espere alguns minutos.');
     else estado(q, 'ok', q === 'claude' ? 'Chave aceita. Lembre de ter saldo na conta.' : 'Chave aceita. Se a conta estiver no nível gratuito, há limite por dia.');
     i.placeholder = '•••• ' + k.slice(-4) + ' (salva)';
   }
+  // Cloudflare: token + Account ID, testados juntos pelo Worker (a API da Cloudflare não libera o navegador)
+  async function conferirCloudflare() {
+    const ti = $('k-cf'), ci = $('k-cfconta');
+    const tk = ti.value.trim() || localStorage.getItem(K.cf) || '', ct = (ci.value.trim() || localStorage.getItem(K.cfconta) || '').toLowerCase();
+    if (!tk && !ct) { estado('cf', '', ''); return; }
+    if (!tk) { estado('cf', 'erro', 'Cole também o token.'); return; }
+    if (!ct) { estado('cf', 'erro', 'Cole também o Account ID.'); return; }
+    const f = formato('cf', tk) || formato('cfconta', ct); if (f) { estado('cf', 'erro', f); return; }
+    estado('cf', 'girando', 'Testando com a Cloudflare…');
+    const r = await AnimaPlano.testarCloudflare(tk, ct);
+    if (r.ok === false) { estado('cf', 'erro', MSG.cf[r.motivo] || 'A Cloudflare não aceitou.'); return; }
+    if (r.ok === null && (r.motivo === 'sem_passe' || r.motivo === 'fora_do_plano')) { estado('cf', 'erro', r.motivo === 'sem_passe' ? 'Entre na Umbra para testar a Cloudflare.' : 'A Anima não está no seu plano.'); return; }
+    localStorage.setItem(K.cf, tk); localStorage.setItem(K.cfconta, ct); ti.value = ''; ci.value = '';
+    ti.placeholder = '•••• ' + tk.slice(-4) + ' (salvo)'; ci.placeholder = ct.slice(0, 6) + '… (salvo)';
+    if (r.ok === null) estado('cf', 'aviso', 'Salvo, mas não deu para testar agora (sem conexão). A Anima testa de novo no primeiro uso.');
+    else if (r.aviso === 'limite') estado('cf', 'aviso', 'Conectado. A Cloudflare pediu uma pausa agora; tente em alguns minutos.');
+    else estado('cf', 'ok', 'Conectado. O Workers AI da sua conta respondeu. A cota grátis volta todo dia.');
+  }
+  // abas da voz
+  function abaVoz(q) {
+    for (const x of ['eleven', 'dark']) { $('a-' + x).setAttribute('aria-selected', String(x === q)); $('p-' + x).classList.toggle('oculto', x !== q); }
+  }
+  $('a-eleven').onclick = () => abaVoz('eleven'); $('a-dark').onclick = () => abaVoz('dark');
   $('b-salvar').onclick = async () => {
     const b = $('b-salvar'); b.disabled = true;
-    await Promise.all([conferirChave('claude'), conferirChave('gemini')]);
+    await Promise.all([conferirChave('claude'), conferirChave('gemini'), conferirChave('eleven'), conferirChave('dark'), conferirCloudflare()]);
     b.disabled = false; atualizarMenu();
     if (tem('claude') && tem('gemini') && !document.querySelector('.estado.erro')) setTimeout(() => { if (!$('tela-chaves').classList.contains('oculto')) tela('raiox'); }, 1400);
   };
   $('b-apagar').onclick = () => {
-    for (const q of ['claude', 'gemini']) { localStorage.removeItem(K[q]); $('k-' + q).value = ''; $('k-' + q).placeholder = q === 'claude' ? 'sk-ant-…' : 'AIza…'; estado(q, '', ''); }
+    const PH = { claude: 'sk-ant-…', gemini: 'AIza…', eleven: 'sk_…', dark: 'dpk_…', cf: 'cole o token', cfconta: '32 letras e números' };
+    for (const q of Object.keys(K)) { localStorage.removeItem(K[q]); $('k-' + q).value = ''; $('k-' + q).placeholder = PH[q]; if ($('e-' + q)) estado(q, '', ''); }
+    $('e-cf').className = 'estado'; $('e-cf').innerHTML = '';
     atualizarMenu();
   };
-  for (const q of ['claude', 'gemini']) {
+  for (const q of ['claude', 'gemini', 'eleven', 'dark']) {
     const k = localStorage.getItem(K[q]); if (k) { $('k-' + q).placeholder = '•••• ' + k.slice(-4) + ' (salva)'; estado(q, 'ok', 'Chave salva neste navegador.'); }
     $('k-' + q).addEventListener('keydown', e => { if (e.key === 'Enter') $('b-salvar').click(); });
   }
+  for (const q of ['cf', 'cfconta']) $('k-' + q).addEventListener('keydown', e => { if (e.key === 'Enter') $('b-salvar').click(); });
+  if (tem('cf') && tem('cfconta')) { $('k-cf').placeholder = '•••• ' + localStorage.getItem(K.cf).slice(-4) + ' (salvo)'; $('k-cfconta').placeholder = localStorage.getItem(K.cfconta).slice(0, 6) + '… (salvo)'; estado('cf', 'ok', 'Cloudflare salva neste navegador.'); }
+  if (tem('dark') && !tem('eleven')) abaVoz('dark');
 
   // ---------- raio-X ----------
   const CORES = ['#ff2a3d', '#ece6f3', '#9a90aa', '#e8b36a', '#8f7fd9', '#5fd38a', '#c9c2d6'];
@@ -1060,6 +1348,8 @@ new Anthropic({ apiKey, dangerouslyAllowBrowser: true });
       const r = await AnimaProfundo.rapido(link, { aoProgredir: (_, et, info) => { const x = ETAPAS[et]; if (x) { $('p-rapido').style.width = x[0] + '%'; txt = et === 'gemini trocando' ? `${MOTIVO[info.motivo] || 'Gemini não respondeu'} no ${info.de}, tentando outro modelo (${info.n} de ${info.total})` : x[1] + (et === 'gemini esperando' ? ` (${info.segundos} s)` : ''); } } });
       clearInterval(relogio); $('p-rapido').style.width = '100%'; $('e-rapido').textContent = `Pronto em ${Math.round((Date.now() - t0) / 1000)} s`;
       const z = r.resumo || {}, f = r.ficha || {};
+      AnimaPlano.guardarRaiox({ tipo: 'rapido', link: r.link, capa: r.capa || null, titulo: z.formato || 'Vídeo de referência', texto: r.raiox, ficha: r.ficha, partes: r.partes || null,
+        duracao_s: z.segundos || null, ppm: AnimaPlano.palavrasPorMinuto((r.fala && r.fala.falas || []).map(x => ({ texto: x.texto })), z.segundos) });
       $('r-rapido').innerHTML = `
         <div class="linha" style="align-items:flex-start;margin-top:12px">${r.capa ? `<img class="capa" src="${r.capa}" alt="">` : ''}<div style="flex:1"><h3>${esc(z.formato)}</h3><p class="muted" style="margin-top:4px">${esc(z.estilo)}</p></div></div>
         <div class="numeros">${num(z.duracao || '–', 'duração')}${num(f.tecnica || '–', 'técnica')}${num(f.certeza || '–', 'certeza')}${num(z.motor || '–', 'motor sugerido')}</div>
@@ -1069,7 +1359,8 @@ new Anthropic({ apiKey, dangerouslyAllowBrowser: true });
         <p style="margin-top:8px" class="${r.sugerir_profundo ? '' : 'muted'}">${r.sugerir_profundo ? '→ Vale fazer o raio-X profundo com o arquivo: ' : 'O rápido basta: '}${esc(r.por_que)}</p>
         <p class="muted" style="font-size:13px;margin-top:8px">Assistido por <b>${esc(r.modelo_gemini || 'Gemini')}</b>${r.gemini_pulados && r.gemini_pulados.length ? ` (${r.gemini_pulados.length} modelo${r.gemini_pulados.length > 1 ? 's' : ''} sem cota na sua conta foram pulados)` : ''} · Claude: US$ ${(r.uso && r.uso.usd || 0).toFixed(3)} · Gemini: na sua conta Google (gratuito ou com faturamento)</p>
         ${r.gemini_leve ? '<p class="alerta" style="margin-top:8px">Sua conta do Gemini só liberou um modelo mais leve agora. O raio-X sai, mas pode vir com menos detalhe. Com o faturamento ativo, a Anima usa os modelos mais fortes.</p>' : ''}
-        <details style="margin-top:10px"><summary class="muted">Ver o raio-X completo</summary><pre>${esc(r.raiox)}</pre></details>`;
+        <details style="margin-top:10px"><summary class="muted">Ver o raio-X completo</summary><pre>${esc(r.raiox)}</pre></details>
+        <div class="acoes"><button class="btn pri" type="button" data-tela="plano">Montar o plano do vídeo →</button></div>`;
     } catch (e) { clearInterval(relogio); mostrarErro('e-rapido', e); $('p-rapido').style.width = '0'; }
     finally { b.disabled = false; }
   };
@@ -1109,18 +1400,119 @@ new Anthropic({ apiKey, dangerouslyAllowBrowser: true });
       } });
       $('p-profundo').style.width = '100%'; $('e-profundo').textContent = `Pronto em ${Math.round((Date.now() - t0) / 1000)} s`;
       const n = r.numeros || {}, k = r.kit || { itens: [] };
+      AnimaPlano.guardarRaiox({ tipo: 'profundo', link: null, capa: null, titulo: f.name, texto: r.raiox, ficha: r.ficha, partes: (r.ficha && r.ficha.partes) || null,
+        duracao_s: prep.medidas.duracao, ppm: AnimaPlano.palavrasPorMinuto(prep.falas, prep.medidas.duracao) });
       const tec = (k.itens || []).sort((a, c) => c.p - a.p).slice(0, 18).map(i => `<span class="chip ${esc(i.s)}" title="${esc(i.s)} · ${i.v}x">${esc(i.n)} · ${i.p}%</span>`).join('');
       $('r-profundo').innerHTML = `
         <div class="numeros">${num(n.planos, 'planos')}${num(n.cortes_por_min, 'cortes/min')}${num(n.plano_medio_s + ' s', 'plano médio')}${num(n.tecnica || '–', 'técnica')}${num((k.pronto ?? '–') + '%', 'pronto para modelar')}</div>
         <div class="chips">${tec}</div>
         <p class="muted" style="font-size:13px">Quadros vistos de perto: ${(r.quadros_pedidos || []).length} · Claude: US$ ${r.usd} · Imagens por: ${r.imagens_por === 'files-api' ? 'conta do cliente' : 'servidor'}</p>
-        <details style="margin-top:10px"><summary class="muted">Ver o raio-X completo</summary><pre>${esc(r.raiox)}</pre></details>`;
+        <details style="margin-top:10px"><summary class="muted">Ver o raio-X completo</summary><pre>${esc(r.raiox)}</pre></details>
+        <div class="acoes"><button class="btn pri" type="button" data-tela="plano">Montar o plano do vídeo →</button></div>`;
     } catch (e) { mostrarErro('e-profundo', e); }
     finally { b.disabled = false; }
   };
 
+
+  // ---------- plano do vídeo pela régua do canal ----------
+  const RG = { duracao: 'duração', publico: 'público', temas: 'temas', nunca: 'nunca', titulo: 'título', thumb: 'thumb', sempre: 'regra geral' };
+  const txtFicha = v => Array.isArray(v) ? v.join(', ') : String(v == null ? '' : v);
+  const curto = (v, n) => { const t = txtFicha(v); return t.length > n ? t.slice(0, n - 1) + '…' : t; };
+  let estTimer = null, planoRodando = false;
+  const canalEscolhido = () => AnimaPlano.canais().find(c => c.id === $('pl-canal').value) || null;
+  const modoEscolhido = () => (document.querySelector('input[name=pl-modo]:checked') || {}).value || 'regua';
+  function telaPlano() {
+    const ref = AnimaPlano.ultimoRaiox();
+    $('pl-ref').innerHTML = ref ? `<div class="linha" style="align-items:flex-start">${ref.capa ? `<img class="capa" src="${ref.capa}" alt="">` : ''}<div style="flex:1"><span class="muted" style="font-size:13px">Vídeo de referência · raio-X ${ref.tipo === 'profundo' ? 'profundo' : 'rápido'}</span><h3 style="margin-top:4px">${esc(ref.titulo)}</h3>
+      <div class="chips">${ref.ficha && ref.ficha.tecnica ? `<span class="chip">técnica ${esc(ref.ficha.tecnica)}</span>` : ''}${ref.duracao_s ? `<span class="chip">${mmss(ref.duracao_s)}</span>` : ''}${ref.ppm ? `<span class="chip">${ref.ppm} palavras/min</span>` : ''}</div>
+      <button class="btn" type="button" data-tela="raiox">Usar outro vídeo</button></div></div>`
+      : `<div class="vazio" style="margin:0"><span>Ainda não há raio-X. Faça o raio-X do vídeo de referência primeiro.</span><button class="btn pri" type="button" data-tela="raiox">Fazer o raio-X</button></div>`;
+    const cs = AnimaPlano.canais();
+    $('pl-sem-canal').classList.toggle('oculto', cs.length > 0);
+    $('pl-com-canal').classList.toggle('oculto', cs.length === 0);
+    if (cs.length) {
+      const antes = $('pl-canal').value || localStorage.getItem('anima.plano.canal');
+      $('pl-canal').innerHTML = cs.map(c => `<option value="${esc(c.id)}">${esc(c.nome || c.arroba || 'Canal')}${c.arroba ? ' · ' + esc(c.arroba) : ''}</option>`).join('');
+      if (antes && cs.some(c => c.id === antes)) $('pl-canal').value = antes;
+      mostrarRegua();
+    }
+    $('b-plano').disabled = !ref || !cs.length;
+    const ult = (() => { try { return JSON.parse(localStorage.getItem('anima.plano.ultimo') || 'null'); } catch (e) { return null; } })();
+    if (ult && !$('r-plano').innerHTML) mostrarPlano(ult);
+    estimarPlano();
+  }
+  function mostrarRegua() {
+    const c = canalEscolhido(); if (!c) return;
+    localStorage.setItem('anima.plano.canal', c.id);
+    const f = c.ficha || {};
+    const it = [['Duração', f.duracao], ['Público', f.publico], ['Temas', f.temas], ['Nunca', f.nunca], ['Título', f.formula_titulo], ['Thumb', f.regra_thumb]].filter(x => txtFicha(x[1]).trim());
+    $('pl-regua').innerHTML = it.map(([k, v]) => `<span class="chip" title="${esc(txtFicha(v))}"><b>${k}:</b> ${esc(curto(v, 48))}</span>`).join('') + (f.versao ? `<span class="chip muted">régua v${esc(f.versao)}</span>` : '');
+  }
+  function estimarPlano() {
+    clearTimeout(estTimer);
+    const ref = AnimaPlano.ultimoRaiox(), c = canalEscolhido();
+    if (!ref || !c) { $('pl-est').textContent = ''; return; }
+    estTimer = setTimeout(async () => {
+      try { const e = await AnimaPlano.estimar({ raiox: ref, canal: c, modo: modoEscolhido(), ideia: $('pl-ideia').value.trim() });
+        $('pl-est').innerHTML = `Custo estimado no Claude: <b>≈ US$ ${br(e.usd_claude)}</b> <span class="muted">(entre ${br(e.usd_min)} e ${br(e.usd_max)}) · vídeo de ≈ ${mmss(e.duracao_alvo_s)}</span>`;
+      } catch (e) { $('pl-est').textContent = ''; }
+    }, 250);
+  }
+  $('pl-canal').onchange = () => { mostrarRegua(); estimarPlano(); };
+  document.querySelectorAll('input[name=pl-modo]').forEach(r => r.onchange = estimarPlano);
+  $('pl-ideia').addEventListener('change', estimarPlano);
+
+  function mostrarPlano(x) {
+    const p = x.plano || {}, cf = x.conferencia || {};
+    const dur = cf.fala_s || p.duracao_alvo_s;
+    const partes = (p.partes || []).map(q => ({ n: q.nome, a: q.inicio_s, b: q.fim_s, d: q.objetivo }));
+    const regras = (cf.regras || []).map(r => `<div class="regra ${r.ok ? 'ok' : 'falha'}"><span class="ic">${r.ok ? '✓' : '!'}</span><span>${esc(r.texto)}</span></div>`).join('');
+    const ajustes = (p.ajustes || []).map(a => `<div class="ajuste"><span class="chip">${esc(RG[a.regra] || a.regra)}</span><div><div class="de">Na referência: ${esc(a.na_referencia)}</div><div class="para">${esc(a.no_plano)}</div></div></div>`).join('');
+    const avisos = [...(p.avisos || []), ...(cf.alerta ? [cf.alerta] : [])];
+    const porParte = []; for (const b of (p.roteiro || [])) { const u = porParte[porParte.length - 1]; if (u && u.parte === b.parte) u.blocos.push(b); else porParte.push({ parte: b.parte, blocos: [b] }); }
+    $('r-plano').innerHTML = `
+      <div class="cartao" style="margin-top:16px">
+        <span class="muted" style="font-size:13px">Plano para ${esc((x.canal || {}).nome || 'o canal')} · ${x.modo === 'referencia' ? 'copiando a referência' : 'pela régua do canal'}</span>
+        <h2 style="margin-top:6px">${esc(p.tema)}</h2>
+        <p class="muted" style="margin-top:6px">${esc(p.premissa)}</p>
+        <div class="numeros">${num(dur ? mmss(dur) : '–', 'duração da narração')}${num((p.partes || []).length, 'partes')}${num(milhar(cf.palavras), 'palavras')}${num(cf.ok ? 'dentro' : 'fora', 'da régua')}</div>
+        ${faixaPartes(partes)}
+        ${regras ? `<div style="margin-top:10px">${regras}</div>` : ''}
+        ${avisos.length ? `<div class="alerta" style="margin-top:10px">${avisos.map(esc).join('<br>')}</div>` : ''}
+      </div>
+      <div class="dupla">
+        <div class="cartao"><h3 style="margin-bottom:6px">Títulos</h3>${(p.titulos || []).map((t, i) => `<div class="titulo-item"><div><b>${esc(t.titulo)}</b><small>${i === 0 ? 'recomendado · ' : ''}${esc(t.formula)}</small></div><button class="btn" type="button" data-copiar="${esc(t.titulo)}">Copiar</button></div>`).join('')}</div>
+        <div class="cartao"><h3 style="margin-bottom:10px">Thumb</h3><div class="thumbc"><div class="tx">${esc(p.thumb && p.thumb.texto)}</div><div class="muted" style="font-size:14px">${esc(p.thumb && p.thumb.imagem)}</div></div><p class="muted" style="font-size:13px;margin-top:8px">Regra: ${esc(p.thumb && p.thumb.regra)}</p></div>
+      </div>
+      <div class="cartao" style="margin-top:16px"><h3 style="margin-bottom:6px">${x.modo === 'referencia' ? 'O que mudou por obrigação' : 'O que mudou por causa da régua'}</h3>
+        ${ajustes || `<p class="muted">Nada precisou mudar: o vídeo de referência já cabia na régua do canal.</p>`}</div>
+      <div class="cartao" style="margin-top:16px">
+        <details><summary><b>Roteiro completo</b> <span class="muted">· ${porParte.length} partes</span></summary>
+          ${porParte.map(g => `<h3 style="margin:16px 0 4px">${esc(g.parte)}</h3>${g.blocos.map(b => `<div class="bloco-rot"><p>${esc(b.fala)}</p>${b.tela ? `<p class="tela">Tela: ${esc(b.tela)}</p>` : ''}</div>`).join('')}`).join('')}
+        </details>
+        <details style="margin-top:12px"><summary><b>Descrição</b></summary><pre>${esc(p.descricao)}</pre><button class="btn" type="button" data-copiar="${esc(p.descricao)}">Copiar a descrição</button></details>
+        <p class="muted" style="font-size:13px;margin-top:12px">Do modelo veio: ${esc(p.o_que_veio_do_modelo)}${p.conteudo_sintetico ? ' · leva o aviso de conteúdo sintético' : ''} · Claude: US$ ${(+x.usd || 0).toFixed(3)}</p>
+      </div>`;
+  }
+  document.addEventListener('click', async e => { const b = e.target.closest('[data-copiar]'); if (!b) return; try { await navigator.clipboard.writeText(b.dataset.copiar); const t = b.textContent; b.textContent = 'Copiado'; setTimeout(() => b.textContent = t, 1400); } catch (x) {} });
+
+  $('b-plano').onclick = async () => {
+    if (planoRodando) return;
+    if (!tem('claude')) { tela('chaves'); return; }
+    const ref = AnimaPlano.ultimoRaiox(), c = canalEscolhido(); if (!ref || !c) return;
+    planoRodando = true; const b = $('b-plano'); b.disabled = true; $('e-plano').className = 'passo'; $('p-plano').style.width = '4%';
+    const t0 = Date.now(); let txt = 'Enviando o raio-X e a régua do canal…';
+    const relogio = setInterval(() => { $('e-plano').textContent = `${txt} · ${Math.round((Date.now() - t0) / 1000)} s`; }, 1000);
+    try {
+      const r = await AnimaPlano.montar({ raiox: ref, canal: c, modo: modoEscolhido(), ideia: $('pl-ideia').value.trim() }, { aoProgredir: (et, i) => { txt = 'O Claude está escrevendo o plano'; $('p-plano').style.width = Math.min(95, 8 + i.letras / 250) + '%'; } });
+      clearInterval(relogio); $('p-plano').style.width = '100%'; $('e-plano').textContent = `Pronto em ${Math.round((Date.now() - t0) / 1000)} s`;
+      $('r-plano').innerHTML = ''; mostrarPlano(r);
+    } catch (e) { clearInterval(relogio); mostrarErro('e-plano', e); $('p-plano').style.width = '0'; }
+    finally { planoRodando = false; b.disabled = false; }
+  };
+
   atualizarMenu();
-  tela(location.hash === '#chaves' || !(tem('claude') && tem('gemini')) ? 'chaves' : 'raiox');
+  tela(location.hash === '#chaves' || !(tem('claude') && tem('gemini')) ? 'chaves' : location.hash === '#plano' ? 'plano' : 'raiox');
 })();
 </script>
 </body>
