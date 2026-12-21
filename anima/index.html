@@ -648,19 +648,25 @@ var MP4Box=(()=>{var mt=Object.defineProperty;var Ps=Object.getOwnPropertyDescri
   async function chamarGemini(chave, partes, op = {}) {
     const base = op.base || BASE;
     const modelos = op.modelos ? await op.modelos : await modelosDaChave(chave, base);
-    const falhas = [];
-    for (const m of modelos) {
+    const falhas = [], avisa = op.aoTentar || (() => {
+    });
+    for (const [i, m] of modelos.entries()) {
       for (let tentativa = 0; tentativa < 2; tentativa++) {
+        avisa({ modelo: m, n: i + 1, total: modelos.length, anterior: falhas[falhas.length - 1] || null, de_novo: tentativa > 0 });
         let r;
+        const ctrl = op.limiteMs ? new AbortController() : null, relogio = ctrl ? setTimeout(() => ctrl.abort(), op.limiteMs) : null;
         try {
           r = await fetch(base + m + ":generateContent", {
             method: "POST",
             headers: { "content-type": "application/json", "x-goog-api-key": chave },
+            ...ctrl ? { signal: ctrl.signal } : {},
             body: JSON.stringify({ contents: [{ role: "user", parts: partes }], generationConfig: { maxOutputTokens: op.maxTokens || 6e4, ...op.json ? { responseMimeType: "application/json" } : {} } })
           });
         } catch (e) {
-          falhas.push({ modelo: m, tipo: "lotado" });
+          falhas.push({ modelo: m, tipo: "lotado", demorou: !!(ctrl && ctrl.signal.aborted) });
           break;
+        } finally {
+          if (relogio) clearTimeout(relogio);
         }
         if (r.ok) {
           const d = await r.json();
@@ -702,21 +708,19 @@ var MP4Box=(()=>{var mt=Object.defineProperty;var Ps=Object.getOwnPropertyDescri
     const BLOCO = 60, TAXA = 16e3;
     const PEDIDO_AUDIO = 'Transcreva TUDO o que \xE9 falado neste trecho de \xE1udio, palavra por palavra, na l\xEDngua original. Uma entrada por frase, com o segundo em que come\xE7a (0 a 60, relativo a este trecho). Marque tamb\xE9m m\xFAsica (estilo) e efeitos sonoros. Responda s\xF3 JSON: {"falas":[{"s":0.0,"quem":"narrador|personagem X","texto":"..."}],"sons":[{"s":0.0,"tipo":"musica|efeito","o_que":"..."}]}';
     const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
-    const listas = /* @__PURE__ */ new Map(), ruins = /* @__PURE__ */ new Set();
+    const listas = /* @__PURE__ */ new Map(), ruins = /* @__PURE__ */ new Set(), lotadosAte = /* @__PURE__ */ new Map();
     async function chamar(chave, partes, op = {}) {
-      if (!listas.has(chave)) listas.set(chave, modelosDaChave(chave, raiz.ANIMA_GEMINI_BASE ? raiz.ANIMA_GEMINI_BASE + "models/" : void 0));
-      const lista = (await listas.get(chave)).filter((m) => !ruins.has(m));
+      const base = raiz.ANIMA_GEMINI_BASE ? raiz.ANIMA_GEMINI_BASE + "models/" : void 0;
+      if (!listas.has(chave)) listas.set(chave, modelosDaChave(chave, base));
+      const agora = Date.now();
+      let lista = (await listas.get(chave)).filter((m) => !ruins.has(m) && !((lotadosAte.get(m) || 0) > agora));
+      if (!lista.length) lista = (await listas.get(chave)).filter((m) => !ruins.has(m));
       const marcar = (fs) => (fs || []).forEach((f) => {
         if (["dia", "sem_cota", "nao_existe"].includes(f.tipo)) ruins.add(f.modelo);
+        if (f.tipo === "lotado") lotadosAte.set(f.modelo, Date.now() + 3 * 6e4);
       });
       try {
-        const r = await chamarGemini(chave, partes, {
-          json: !op.texto,
-          maxTokens: 3e4,
-          modelos: lista.length ? lista : void 0,
-          aoEsperar: op.aoEsperar,
-          base: raiz.ANIMA_GEMINI_BASE ? raiz.ANIMA_GEMINI_BASE + "models/" : void 0
-        });
+        const r = await chamarGemini(chave, partes, { json: !op.texto, maxTokens: 3e4, modelos: lista.length ? lista : void 0, aoEsperar: op.aoEsperar, aoTentar: op.aoTentar, limiteMs: op.limiteMs, base });
         marcar(r.falhas);
         return r;
       } catch (e) {
@@ -761,6 +765,7 @@ var MP4Box=(()=>{var mt=Object.defineProperty;var Ps=Object.getOwnPropertyDescri
       for (let i = 0; i < u8.length; i += 32768) s += String.fromCharCode.apply(null, u8.subarray(i, i + 32768));
       return btoa(s);
     }
+    const MOTIVO = { lotado: "Gemini ocupado", dia: "sem cota do dia", sem_cota: "sem cota no gratuito", minuto: "limite por minuto", nao_existe: "modelo indispon\xEDvel", outro: "resposta inv\xE1lida" };
     async function transcrever(file, chave, op = {}) {
       const prog = op.aoProgredir || (() => {
       });
@@ -770,7 +775,17 @@ var MP4Box=(()=>{var mt=Object.defineProperty;var Ps=Object.getOwnPropertyDescri
       for (let k = 0; k < blocos; k++) {
         const ini = k * BLOCO, pedaco = a.subarray(ini * TAXA, Math.min(a.length, (ini + BLOCO) * TAXA));
         if (pedaco.length < TAXA / 2) break;
-        const { j, modelo, leve, uso: u } = await chamar(chave, [{ inline_data: { mime_type: "audio/wav", data: b64(wav(pedaco)) } }, { text: PEDIDO_AUDIO }], op);
+        const feito = k / blocos, bloco = ini;
+        const aoTentar = (t) => prog("transcrevendo", {
+          feito,
+          bloco,
+          modelo: t.modelo,
+          n: t.n,
+          total: t.total,
+          aviso: t.anterior ? `${MOTIVO[t.anterior.tipo] || "Gemini n\xE3o respondeu"} no ${t.anterior.modelo}, tentando outro modelo (${t.n} de ${t.total})` : t.de_novo ? `tentando de novo o ${t.modelo}` : null
+        });
+        const aoEsperar = (m, sgs) => prog("transcrevendo", { feito, bloco, modelo: m, aviso: `limite por minuto do Gemini, esperando ${Math.round(sgs)} s` });
+        const { j, modelo, leve, uso: u } = await chamar(chave, [{ inline_data: { mime_type: "audio/wav", data: b64(wav(pedaco)) } }, { text: PEDIDO_AUDIO }], { ...op, aoTentar, aoEsperar, limiteMs: 15e4 });
         let jj = j;
         if (jj.itens) jj = { falas: jj.itens.filter((x) => "texto" in x), sons: jj.itens.filter((x) => "o_que" in x) };
         for (const f of jj.falas || []) {
@@ -1032,16 +1047,17 @@ new Anthropic({ apiKey, dangerouslyAllowBrowser: true });
     const el = $(id); el.className = 'passo erro';
     el.innerHTML = esc(e.message) + (e.link ? `<br><a class="btn erro-link" href="${esc(e.link)}" target="_blank" rel="noopener">Abrir o Google AI Studio</a>` : '');
   }
+  const MOTIVO = { lotado: 'Gemini ocupado', dia: 'sem cota do dia', sem_cota: 'sem cota no gratuito', minuto: 'limite por minuto', nao_existe: 'modelo indisponível', outro: 'resposta inválida' };
   const precisaChaves = () => { if (tem('claude') && tem('gemini')) return false; tela('chaves'); return true; };
 
   $('b-rapido').onclick = async () => {
     const link = $('link').value.trim(); if (!link || precisaChaves()) return;
     const b = $('b-rapido'); b.disabled = true; $('r-rapido').innerHTML = ''; $('e-rapido').className = 'passo'; $('p-rapido').style.width = '4%';
     const t0 = Date.now(); let txt = 'Começando…';
-    const ETAPAS = { 'gemini assistindo': [25, 'O Gemini está assistindo ao vídeo'], 'gemini esperando': [30, 'Esperando o limite por minuto do Gemini liberar'], 'claude resumindo': [75, 'O Claude está montando o resumo'] };
+    const ETAPAS = { 'gemini assistindo': [25, 'O Gemini está assistindo ao vídeo'], 'gemini esperando': [30, 'Esperando o limite por minuto do Gemini liberar'], 'gemini trocando': [30, ''], 'claude resumindo': [75, 'O Claude está montando o resumo'] };
     const relogio = setInterval(() => { $('e-rapido').textContent = `${txt} · ${Math.round((Date.now() - t0) / 1000)} s`; }, 1000);
     try {
-      const r = await AnimaProfundo.rapido(link, { aoProgredir: (_, et, info) => { const x = ETAPAS[et]; if (x) { $('p-rapido').style.width = x[0] + '%'; txt = x[1] + (et === 'gemini esperando' ? ` (${info.segundos} s)` : ''); } } });
+      const r = await AnimaProfundo.rapido(link, { aoProgredir: (_, et, info) => { const x = ETAPAS[et]; if (x) { $('p-rapido').style.width = x[0] + '%'; txt = et === 'gemini trocando' ? `${MOTIVO[info.motivo] || 'Gemini não respondeu'} no ${info.de}, tentando outro modelo (${info.n} de ${info.total})` : x[1] + (et === 'gemini esperando' ? ` (${info.segundos} s)` : ''); } } });
       clearInterval(relogio); $('p-rapido').style.width = '100%'; $('e-rapido').textContent = `Pronto em ${Math.round((Date.now() - t0) / 1000)} s`;
       const z = r.resumo || {}, f = r.ficha || {};
       $('r-rapido').innerHTML = `
@@ -1051,7 +1067,7 @@ new Anthropic({ apiKey, dangerouslyAllowBrowser: true });
         <div class="chips">${z.ritmo ? `<span class="chip">${esc(z.ritmo)}</span>` : ''}${z.narracao ? `<span class="chip">${esc(z.narracao)}</span>` : ''}${z.mascote ? '<span class="chip">mascote</span>' : ''}</div>
         <p><b>Gancho:</b> ${esc(z.gancho)}</p>
         <p style="margin-top:8px" class="${r.sugerir_profundo ? '' : 'muted'}">${r.sugerir_profundo ? '→ Vale fazer o raio-X profundo com o arquivo: ' : 'O rápido basta: '}${esc(r.por_que)}</p>
-        <p class="muted" style="font-size:13px;margin-top:8px">Assistido por <b>${esc(r.modelo_gemini || 'Gemini')}</b>${r.gemini_pulados && r.gemini_pulados.length ? ` (${r.gemini_pulados.length} modelo${r.gemini_pulados.length > 1 ? 's' : ''} sem cota na sua conta foram pulados)` : ''} · Claude: US$ ${(r.uso && r.uso.usd || 0).toFixed(3)} · Gemini: cobrado na sua conta Google</p>
+        <p class="muted" style="font-size:13px;margin-top:8px">Assistido por <b>${esc(r.modelo_gemini || 'Gemini')}</b>${r.gemini_pulados && r.gemini_pulados.length ? ` (${r.gemini_pulados.length} modelo${r.gemini_pulados.length > 1 ? 's' : ''} sem cota na sua conta foram pulados)` : ''} · Claude: US$ ${(r.uso && r.uso.usd || 0).toFixed(3)} · Gemini: na sua conta Google (gratuito ou com faturamento)</p>
         ${r.gemini_leve ? '<p class="alerta" style="margin-top:8px">Sua conta do Gemini só liberou um modelo mais leve agora. O raio-X sai, mas pode vir com menos detalhe. Com o faturamento ativo, a Anima usa os modelos mais fortes.</p>' : ''}
         <details style="margin-top:10px"><summary class="muted">Ver o raio-X completo</summary><pre>${esc(r.raiox)}</pre></details>`;
     } catch (e) { clearInterval(relogio); mostrarErro('e-rapido', e); $('p-rapido').style.width = '0'; }
@@ -1062,18 +1078,25 @@ new Anthropic({ apiKey, dangerouslyAllowBrowser: true });
   const FASES = { decupagem: [0, 55, 'Medindo cortes e movimento quadro a quadro'], faixas: [55, 70, 'Montando as faixas dos planos'], transcricao: [70, 100, 'Transcrevendo a fala com o Gemini'] };
   $('b-preparar').onclick = async () => {
     const f = $('arquivo').files[0]; if (!f || precisaChaves()) return;
+    let passoTxt = 'Começando…', passoT0 = Date.now();
+    // mostra há quanto tempo a etapa atual está esperando
+    let relogioPasso = setInterval(() => { const sgs = Math.round((Date.now() - passoT0) / 1000); $('e-profundo').textContent = passoTxt + (sgs >= 3 ? ` · ${sgs} s` : ''); }, 1000);
     $('b-preparar').disabled = true; $('confirmar').classList.add('oculto'); $('r-profundo').innerHTML = ''; $('e-profundo').className = 'passo';
     try {
       prep = await AnimaProfundo.preparar(f, { aoProgredir: (fase, etapa, info) => { const x = FASES[fase]; if (!x || !info || typeof info.feito !== 'number') return;
         const fr = fase === 'decupagem' ? (etapa === 'lendo' ? 0.85 * info.feito : etapa === 'pronto' ? 1 : 0.85 + 0.15 * info.feito) : info.feito;
-        $('p-profundo').style.width = (x[0] + (x[1] - x[0]) * Math.min(1, fr)) + '%'; $('e-profundo').textContent = `${x[2]} · ${Math.round(100 * Math.min(1, fr))}%`; } });
+        $('p-profundo').style.width = (x[0] + (x[1] - x[0]) * Math.min(1, fr)) + '%';
+        const novo = `${x[2]} · ${Math.round(100 * Math.min(1, fr))}%` + (info.modelo ? ` · ${info.modelo}` : '') + (info.aviso ? ` · ${info.aviso}` : '');
+        if (novo !== passoTxt) { passoTxt = novo; passoT0 = Date.now(); } } });
+      clearInterval(relogioPasso); relogioPasso = null;
       const est = await AnimaProfundo.estimar(prep);
       $('p-profundo').style.width = '100%';
       $('e-profundo').textContent = `Medido: ${prep.medidas.planos_total} planos, ${prep.medidas.cortes_por_min} cortes/min, ${prep.falas.length} falas.`;
-      $('estimativa').innerHTML = `Custo estimado no Claude: <b>≈ US$ ${est.usd_claude}</b>`;
+      const br = v => (+v).toFixed(2).replace('.', ',');
+      $('estimativa').innerHTML = `Custo estimado no Claude: <b>≈ US$ ${br(est.usd_claude)}</b>` + (est.usd_min ? ` <span class="muted">(entre US$ ${br(est.usd_min)} e ${br(est.usd_max)})</span>` : '');
       $('confirmar').classList.remove('oculto');
     } catch (e) { mostrarErro('e-profundo', e); }
-    finally { $('b-preparar').disabled = false; }
+    finally { if (relogioPasso) clearInterval(relogioPasso); $('b-preparar').disabled = false; }
   };
   $('b-profundo').onclick = async () => {
     const f = $('arquivo').files[0]; if (!f || !prep) return;
@@ -1090,7 +1113,7 @@ new Anthropic({ apiKey, dangerouslyAllowBrowser: true });
       $('r-profundo').innerHTML = `
         <div class="numeros">${num(n.planos, 'planos')}${num(n.cortes_por_min, 'cortes/min')}${num(n.plano_medio_s + ' s', 'plano médio')}${num(n.tecnica || '–', 'técnica')}${num((k.pronto ?? '–') + '%', 'pronto para modelar')}</div>
         <div class="chips">${tec}</div>
-        <p class="muted" style="font-size:13px">Quadros vistos de perto: ${(r.quadros_pedidos || []).length} · Claude: US$ ${r.usd}</p>
+        <p class="muted" style="font-size:13px">Quadros vistos de perto: ${(r.quadros_pedidos || []).length} · Claude: US$ ${r.usd} · Imagens por: ${r.imagens_por === 'files-api' ? 'conta do cliente' : 'servidor'}</p>
         <details style="margin-top:10px"><summary class="muted">Ver o raio-X completo</summary><pre>${esc(r.raiox)}</pre></details>`;
     } catch (e) { mostrarErro('e-profundo', e); }
     finally { b.disabled = false; }
