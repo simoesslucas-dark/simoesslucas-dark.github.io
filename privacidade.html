@@ -15,7 +15,7 @@
 </header>
 <main>
   <h1>Política de Privacidade</h1>
-  <p class="upd">Última atualização: 19 de dezembro de 2026</p>
+  <p class="upd">Última atualização: 26 de dezembro de 2026</p>
 
   <p class="lead">Esta política explica quais dados as ferramentas da Umbra (Umbra Core, Sorge, Anima, Minos e Cerebi) acessam, para que usam, onde guardam e como você pode apagá-los. Ela segue a Lei Geral de Proteção de Dados (Lei 13.709/2018) e as regras do Google para apps que usam dados de contas do Google.</p>
 
@@ -55,17 +55,18 @@
   </ul>
   <p>Quando você usa um recurso que depende de outro serviço, o dado necessário vai direto para esse serviço:</p>
   <ul>
-    <li><b>Google YouTube Data API e YouTube Analytics API</b>: leitura dos seus canais e envio dos vídeos que você publicar. O Umbra Core também consulta a YouTube Data API, com a chave da Umbra, só para saber se um @ que você está pensando em usar está livre; vai apenas o @ a conferir.</li>
+    <li><b>Google YouTube Data API e YouTube Analytics API</b>: leitura dos seus canais e envio dos vídeos que você publicar. O Umbra Core também consulta a YouTube Data API, com a chave da Umbra, em dois casos: para saber se um @ que você está pensando em usar está livre (vai apenas o @ a conferir) e, quando você usa <b>Modelar um canal</b>, para ler os dados públicos do canal de referência que você colou.</li>
     <li><b>Google Gemini</b>, com a sua própria chave: o Minos e a Anima enviam o vídeo para análise e recebem o resultado.</li>
     <li><b>Anthropic (Claude)</b>, com a sua própria chave: o Umbra Core envia o que você escreveu e aprovou em cada etapa e recebe o conceito, os nomes, a identidade, os primeiros vídeos e a ficha do canal. A Anthropic informa que não usa para treinar modelos os dados enviados pela API comercial dela.</li>
     <li><b>Cakto</b>: processa o pagamento da assinatura e nos avisa da compra, renovação, cancelamento ou reembolso.</li>
     <li><b>Cloudflare</b>: geração de imagens no Ateliê do Minos e na Anima, quando você escolhe esse motor. Recebe apenas o texto do pedido de imagem.</li>
     <li><b>ElevenLabs</b>: geração de vozes na Anima, com a sua conta, recebendo apenas o texto a ser narrado.</li>
   </ul>
-  <p>Nenhum dado obtido das APIs do Google é enviado a esses outros serviços, com duas exceções, sempre por ação sua:</p>
+  <p>Nenhum dado obtido das APIs do Google é enviado a esses outros serviços, com três exceções, sempre por ação sua:</p>
   <ul>
     <li>o vídeo que você mesmo escolhe analisar no Gemini, que também é um serviço do Google;</li>
     <li>quando você toca em <b>Criar canal neste nicho</b> no Sorge, o resumo do nicho que está na tela (tema, números públicos de canais e vídeos, e os vídeos de referência) vai para o Umbra Core e, com a sua chave, para a Anthropic, só para montar o canal que você pediu. Você vê e pode editar esse texto antes de começar. Nenhum dado da sua conta do YouTube nem do YouTube Analytics entra nesse resumo.</li>
+<li>quando você usa <b>Modelar um canal</b> no Umbra Core, os dados públicos do canal de referência que você colou vão, com a sua chave, para a Anthropic, só para montar o canal que você pediu: nome, descrição, país, idioma, número de inscritos e de vídeos e, de até 50 vídeos recentes, título, data, duração e visualizações. O Umbra Core mostra o canal encontrado e pede a sua confirmação antes. Esses dados ficam guardados no servidor do Umbra Core por até 6 horas, para não repetir a consulta. Nenhum dado da sua conta do YouTube nem do YouTube Analytics é enviado.</li>
   </ul>
 
   <h2>5. Uso limitado dos dados do Google</h2>
@@ -75,7 +76,7 @@
   </div>
 
   <h2>6. Por quanto tempo guardamos</h2>
-  <p>Os dados ficam no seu navegador até você apagá-los ou sair da conta. Dados de estatísticas do YouTube são atualizados ou apagados em até 30 dias, como pedem as políticas do YouTube. Vídeos enviados para análise não são guardados pela Umbra depois que a análise termina. O servidor do Umbra Core não guarda os pedidos; os canais criados ficam no seu navegador até você apagá-los. Os dados da assinatura ficam guardados enquanto ela existir e por até 5 anos depois, pelo tempo que a lei exige para registros de venda; você pode pedir a exclusão antes disso, salvo o que a lei obrigar a manter.</p>
+  <p>Os dados ficam no seu navegador até você apagá-los ou sair da conta. Dados de estatísticas do YouTube são atualizados ou apagados em até 30 dias, como pedem as políticas do YouTube. Vídeos enviados para análise não são guardados pela Umbra depois que a análise termina. O servidor do Umbra Core não guarda os pedidos; só os dados públicos de um canal de referência ficam nele, por até 6 horas; os canais criados ficam no seu navegador até você apagá-los. Os dados da assinatura ficam guardados enquanto ela existir e por até 5 anos depois, pelo tempo que a lei exige para registros de venda; você pode pedir a exclusão antes disso, salvo o que a lei obrigar a manter.</p>
 
   <h2>7. Como apagar os seus dados e revogar o acesso</h2>
   <ul>
