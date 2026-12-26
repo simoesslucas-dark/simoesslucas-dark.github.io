@@ -139,6 +139,8 @@ a.btn{text-decoration:none}
 .falas{max-height:320px;overflow:auto;margin-top:10px}.falas div{display:flex;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}.falas b{min-width:96px;font:500 13px var(--mono);color:var(--muted);cursor:pointer;flex:none}
 .miniaturas{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.miniaturas figure{margin:0;width:120px}.miniaturas img{width:120px;height:90px;object-fit:contain;background:var(--panel2);border-radius:8px}.miniaturas figcaption{font-size:11px;color:var(--muted);word-break:break-all}
 .avisos{display:grid;gap:6px;margin-top:10px}.avisos p{background:var(--bg);border:1px solid rgba(232,179,106,.35);border-radius:10px;padding:8px 12px;font-size:14px}
+.faixa-canal{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 14px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);font-size:14px}.faixa-canal b{color:var(--text,#fff)}.faixa-canal .btn{padding:6px 12px;font-size:13px}.faixa-canal.aviso{border-color:rgba(232,179,106,.5)}
+.sugestoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.sugestoes button{all:unset;cursor:pointer;display:flex;gap:8px;align-items:center;max-width:320px;padding:6px 10px 6px 6px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:13px}.sugestoes button:hover,.sugestoes button:focus-visible{border-color:var(--red)}.sugestoes img{width:64px;height:36px;object-fit:cover;border-radius:6px;flex:none}.sugestoes span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .oculto{display:none!important}
 .vazio{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--red-soft);border:1px solid rgba(255,42,61,.3);border-radius:14px;padding:14px 16px;margin-bottom:16px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -168,6 +170,7 @@ a.btn{text-decoration:none}
 </header>
 
 <main class="wrap">
+  <div class="faixa-canal oculto" id="faixa-canal" aria-live="polite"></div>
 
   <!-- ============ CHAVES ============ -->
   <section id="tela-chaves" class="oculto" aria-labelledby="t-chaves">
@@ -309,6 +312,7 @@ a.btn{text-decoration:none}
     <div class="cartao" style="margin-bottom:16px">
       <h2 style="margin-bottom:12px">Rápido · pelo link</h2>
       <div class="linha"><input type="text" id="link" placeholder="https://www.youtube.com/watch?v=…"><button class="btn pri" type="button" id="b-rapido">Fazer o raio-X</button></div>
+      <div id="sug-ref" class="oculto"></div>
       <div class="barra"><i id="p-rapido"></i></div><div class="passo" id="e-rapido"></div>
       <div id="r-rapido"></div>
     </div>
@@ -329,6 +333,7 @@ a.btn{text-decoration:none}
       <p class="muted">A Anima junta o raio-X do vídeo de referência com a régua do seu canal e escreve o plano: tema, títulos, thumb, partes e roteiro. Você vê o custo antes.</p>
     </div>
     <div class="cartao" id="pl-ref" style="margin-bottom:16px"></div>
+    <div class="alerta oculto" id="pl-aviso-ref" role="status" style="margin-bottom:16px"></div>
     <div class="cartao">
       <h2 style="margin-bottom:12px">Canal</h2>
       <div id="pl-sem-canal" class="vazio oculto"><span>Você ainda não tem um canal criado no Umbra Core. O plano segue a régua do canal: crie o canal primeiro.</span><a class="btn pri" href="/criar/">Criar canal no Umbra Core</a></div>
@@ -1397,6 +1402,54 @@ DESCRI\xC7\xD5ES DAS POSES:
   const txtFicha = v => Array.isArray(v) ? v.map(nomeItem).filter(Boolean).join(', ') : nomeItem(v);
   const curto = (v, n) => { const t = txtFicha(v); return t.length > n ? t.slice(0, n - 1) + '…' : t; };
   let estTimer = null, planoRodando = false;
+  // ---------- canal vindo do Umbra Core (/anima/#canal=<id>) ----------
+  // os canais do mais novo para o mais antigo (sem data: o último da lista do Core é o mais novo)
+  function canaisRecentes() {
+    const cs = AnimaPlano.canais(), t = c => Date.parse(c.criado_em || c.ficha && c.ficha.criado_em || '') || 0;
+    return cs.map((c, i) => [c, i]).sort((a, b) => (t(b[0]) - t(a[0])) || (b[1] - a[1])).map(x => x[0]);
+  }
+  const canalAtual = () => { const cs = canaisRecentes(), id = localStorage.getItem('anima.plano.canal'); return cs.find(c => c.id === id) || cs[0] || null; };
+  const idVideo = u => (String(u || '').match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/) || [])[1] || (/^[\w-]{11}$/.test(String(u || '').trim()) ? String(u).trim() : null);
+  let avisoCanal = '';
+  function faixaCanal() {
+    const c = canalAtual(), el = $('faixa-canal');
+    el.classList.toggle('aviso', !!avisoCanal);
+    if (avisoCanal) { el.classList.remove('oculto'); el.innerHTML = `<span>${esc(avisoCanal)}</span><button class="btn" type="button" data-tela="plano">Escolher o canal</button>`; return; }
+    if (!c) { el.classList.add('oculto'); return; }
+    el.classList.remove('oculto');
+    el.innerHTML = `<span>Criando vídeos para <b>${esc(c.nome || 'o canal')}</b>${c.arroba ? ' (' + esc(c.arroba) + ')' : ''}</span><button class="btn" type="button" data-tela="plano">Trocar</button>`;
+  }
+  // vídeos longos da referência que o Core guardou no canal: um clique preenche o link
+  function sugestoesRef() {
+    const c = canalAtual(), r = c && c.referencia, vs = ((r && r.videos) || []).filter(v => v && idVideo(v.id)).slice(0, 5), el = $('sug-ref');
+    if (!vs.length) { el.classList.add('oculto'); el.innerHTML = ''; return; }
+    el.classList.remove('oculto');
+    el.innerHTML = `<p class="muted" style="font-size:13px;margin-top:12px">Vídeos de ${esc(r.nome || 'referência')}${r.arroba ? ' (' + esc(r.arroba) + ')' : ''}, a referência de ${esc(c.nome || 'seu canal')}. Clique para usar, ou cole outro link.</p>
+      <div class="sugestoes">${vs.map(v => { const id = idVideo(v.id); return `<button type="button" data-yt="${esc(id)}" title="${esc(v.titulo || '')}"><img src="https://i.ytimg.com/vi/${esc(id)}/mqdefault.jpg" alt="" loading="lazy"><span>${esc(v.titulo || id)}</span></button>`; }).join('')}</div>`;
+    el.querySelectorAll('[data-yt]').forEach(b => b.onclick = () => { $('link').value = 'https://www.youtube.com/watch?v=' + b.dataset.yt; $('link').focus(); });
+  }
+  // o raio-X guardado pode ser de outro canal: feito antes de o canal existir, ou de um vídeo fora da referência dele
+  function avisoReferencia() {
+    const ref = AnimaPlano.ultimoRaiox(), c = canalEscolhido(), el = $('pl-aviso-ref');
+    let motivo = '';
+    if (ref && c) {
+      const criado = Date.parse(c.criado_em || '') || 0, feito = Date.parse(ref.em || '') || 0, vs = ((c.referencia && c.referencia.videos) || []).map(v => idVideo(v && v.id)).filter(Boolean), id = idVideo(ref.link);
+      if (criado && feito && feito < criado) motivo = `Este raio-X foi feito antes de ${c.nome || 'o canal'} existir: pode ser de outro canal.`;
+      else if (vs.length && id && !vs.includes(id)) motivo = `Este raio-X não é de um vídeo da referência de ${c.nome || 'o canal'}${c.referencia.nome ? ' (' + c.referencia.nome + ')' : ''}: pode ser de outro canal.`;
+    }
+    el.classList.toggle('oculto', !motivo);
+    el.innerHTML = motivo ? `<span>${esc(motivo)}</span> <button class="btn" type="button" data-tela="raiox">${c && c.referencia && (c.referencia.videos || []).length ? 'Fazer o raio-X de um vídeo da referência' : 'Fazer outro raio-X'}</button>` : '';
+  }
+  function lerCanalDoEndereco() {
+    const q = new URLSearchParams(location.hash.replace(/^#/, '')), id = q.get('canal');
+    if (!id) return false;
+    const c = AnimaPlano.canais().find(x => x.id === id);
+    if (c) { localStorage.setItem('anima.plano.canal', c.id); avisoCanal = ''; if ($('pl-canal').options.length) $('pl-canal').value = c.id; }
+    else avisoCanal = 'Não achei neste navegador o canal do link do Umbra Core. Abra a Anima no mesmo navegador do Core, ou escolha o canal no Plano.';
+    history.replaceState(null, '', location.pathname + location.search + (q.get('tela') ? '#' + q.get('tela') : ''));
+    return true;
+  }
+  window.addEventListener('hashchange', () => { if (lerCanalDoEndereco()) { faixaCanal(); sugestoesRef(); tela('raiox'); } });
   const canalEscolhido = () => AnimaPlano.canais().find(c => c.id === $('pl-canal').value) || null;
   const modoEscolhido = () => (document.querySelector('input[name=pl-modo]:checked') || {}).value || 'regua';
   function telaPlano() {
@@ -1405,7 +1458,7 @@ DESCRI\xC7\xD5ES DAS POSES:
       <div class="chips">${ref.ficha && ref.ficha.tecnica ? `<span class="chip">técnica ${esc(ref.ficha.tecnica)}</span>` : ''}${ref.duracao_s ? `<span class="chip">${mmss(ref.duracao_s)}</span>` : ''}${ref.ppm ? `<span class="chip">${ref.ppm} palavras/min</span>` : ''}</div>
       <button class="btn" type="button" data-tela="raiox">Usar outro vídeo</button></div></div>`
       : `<div class="vazio" style="margin:0"><span>Ainda não há raio-X. Faça o raio-X do vídeo de referência primeiro.</span><button class="btn pri" type="button" data-tela="raiox">Fazer o raio-X</button></div>`;
-    const cs = AnimaPlano.canais();
+    const cs = canaisRecentes();
     $('pl-sem-canal').classList.toggle('oculto', cs.length > 0);
     $('pl-com-canal').classList.toggle('oculto', cs.length === 0);
     if (cs.length) {
@@ -1414,6 +1467,7 @@ DESCRI\xC7\xD5ES DAS POSES:
       if (antes && cs.some(c => c.id === antes)) $('pl-canal').value = antes;
       mostrarRegua();
     }
+    avisoReferencia();
     $('b-plano').disabled = !ref || !cs.length;
     const ult = (() => { try { return JSON.parse(localStorage.getItem('anima.plano.ultimo') || 'null'); } catch (e) { return null; } })();
     if (ult && !$('r-plano').innerHTML) mostrarPlano(ult);
@@ -1436,7 +1490,7 @@ DESCRI\xC7\xD5ES DAS POSES:
       } catch (e) { $('pl-est').textContent = ''; }
     }, 250);
   }
-  $('pl-canal').onchange = () => { mostrarRegua(); estimarPlano(); };
+  $('pl-canal').onchange = () => { avisoCanal = ''; mostrarRegua(); avisoReferencia(); faixaCanal(); sugestoesRef(); estimarPlano(); };
   document.querySelectorAll('input[name=pl-modo]').forEach(r => r.onchange = estimarPlano);
   $('pl-ideia').addEventListener('change', estimarPlano);
 
@@ -1814,8 +1868,10 @@ DESCRI\xC7\xD5ES DAS POSES:
   $('v-ia').onchange = () => verVideo(); $('v-lim').onchange = () => verVideo();
   window.addEventListener('beforeunload', e => { if (narrando || vEmCurso) { e.preventDefault(); e.returnValue = ''; } });
 
+  const doCore = lerCanalDoEndereco();
+  faixaCanal(); sugestoesRef();
   atualizarMenu();
-  tela(location.hash === '#chaves' || !(tem('claude') && tem('gemini')) ? 'chaves' : ['#plano', '#narracao', '#video'].includes(location.hash) ? location.hash.slice(1) : 'raiox');
+  if (doCore && tem('claude') && tem('gemini')) tela('raiox'); else tela(location.hash === '#chaves' || !(tem('claude') && tem('gemini')) ? 'chaves' : ['#plano', '#narracao', '#video'].includes(location.hash) ? location.hash.slice(1) : 'raiox');
 })();
 </script>
 </body>
