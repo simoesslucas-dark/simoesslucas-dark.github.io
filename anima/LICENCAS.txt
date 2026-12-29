@@ -1,0 +1,243 @@
+LICENÇAS DOS 10 LUGARES DO 3D
+
+Todas as peças, texturas e céus abaixo são da Poly Haven (polyhaven.com), domínio público CC0 1.0: uso livre, inclusive comercial, sem obrigação de crédito. O crédito fica por respeito aos autores.
+Paredes, janelas, móveis simples, casas, letreiros, cortinas e enfeites desenhados: feitos aqui, em código.
+
+Cozinha, de dia
+- bananas (peça): Alexander Shulha
+- brass_pan_01 (peça): Rico Cilliers
+- brass_pot_01 (peça): Rico Cilliers
+- electric_stove (peça): Kuutti Siitonen
+- gingham_check (textura): colormass, Rico Cilliers
+- kloofendal_48d_partly_cloudy_puresky (céu): Greg Zaal, Jarod Guest
+- lemon (peça): Kuutti Siitonen
+- long_white_tiles (textura): Jenelle van Heerden, Sergej Majboroda
+- painted_wooden_cabinet (peça): Kirill Sannikov
+- painted_wooden_chair_01 (peça): Kuutti Siitonen
+- painted_wooden_table (peça): Kirill Sannikov
+- pot_enamel_01 (peça): Kuutti Siitonen
+- potted_plant_02 (peça): Rico Cilliers
+- potted_plant_04 (peça): James Ray Cock
+- rounded_square_tiled_wall (textura): Charlotte Baglioni
+- tea_set_01 (peça): James Ray Cock, Rico Cilliers, Jurita Burger
+- terracotta_floor_tiles (textura): Dimitrios Savva
+- vintage_electric_kettle (peça): SV Garip
+- wall_clock (peça): PierreB3D
+- white_plaster_02 (textura): Rob Tuytel
+- wicker_basket_01 (peça): Kuutti Siitonen
+- wood_cabinet_worn_long (textura): Dimitrios Savva, Rico Cilliers
+- worn_plaster_wall (textura): Dimitrios Savva
+
+Calçada da padaria, à noite
+- asphalt_04 (textura): Jenelle van Heerden, Sergej Majboroda
+- blue_plaster_weathered (textura): Amal Kumar
+- checkered_pavement_tiles (textura): Amal Kumar
+- clay_roof_tiles_02 (textura): Amal Kumar
+- concrete_floor_damaged_01 (textura): Rob Tuytel
+- exterior_aircon_unit (peça): Monsta3D
+- hanging_industrial_lamp (peça): Kuutti Siitonen
+- metal_trash_can (peça): GurJas Studios
+- patterned_cobblestone_02 (textura): Rob Tuytel
+- plastic_crate_02 (peça): Fabi_G
+- plastic_monobloc_chair_01 (peça): Kuutti Siitonen
+- potted_plant_02 (peça): Rico Cilliers
+- qwantani_night_puresky (céu): Greg Zaal, Jarod Guest
+- rollershutter_door (peça): MP
+- white_plaster_02 (textura): Rob Tuytel
+- wicker_basket_01 (peça): Kuutti Siitonen
+- wood_cabinet_worn_long (textura): Dimitrios Savva, Rico Cilliers
+- wood_table_worn (textura): Dimitrios Savva, Rico Cilliers
+- worn_plaster_wall (textura): Dimitrios Savva
+
+Campo aberto, fim da tarde
+- flower_gazania (peça): James Ray Cock, Jenelle van Heerden
+- grass_bermuda_01 (peça): Rico Cilliers
+- grass_medium_01 (peça): Rob Tuytel, Rico Cilliers
+- jacaranda_leve (peça, reduzida aqui de jacaranda_tree): Rob Tuytel, Rico Cilliers
+- leafy_grass (textura): Charlotte Baglioni
+- namaqualand_boulder_02 (peça): Greg Zaal, Rico Cilliers
+- periwinkle_plant (peça): Amal Kumar
+- qwantani_late_afternoon_puresky (céu): Greg Zaal, Jarod Guest
+- rock_moss_set_01 (peça): Kless Gyzen
+- stony_dirt_path (textura): eye-candy.xyz
+- tree_stump_01 (peça): Rob Tuytel
+- weathered_planks (textura): Dario Barresi, Dimitrios Savva
+
+Sala, à noite
+- ArmChair_01 (peça): Kirill Sannikov
+- Sofa_01 (peça): Kirill Sannikov
+- Television_01 (peça): Gabriel Radić
+- ceramic_vase_01 (peça): James Ray Cock
+- denim_fabric (textura): Rob Tuytel
+- fancy_picture_frame_01 (peça): Rob Tuytel, Rico Cilliers
+- mantel_clock_01 (peça): Yann Kervran, Rico Cilliers
+- modern_coffee_table_01 (peça): Amin
+- modern_wooden_cabinet (peça): Patrik Pangerl
+- potted_plant_01 (peça): Rico Cilliers
+- potted_plant_04 (peça): James Ray Cock
+- qwantani_night_puresky (céu): Greg Zaal, Jarod Guest
+- tea_set_01 (peça): James Ray Cock, Rico Cilliers, Jurita Burger
+- throw_pillows_01 (peça): Serhii Khromov
+- wall_clock (peça): PierreB3D
+- white_plaster_02 (textura): Rob Tuytel
+- wood_floor_worn (textura): Dimitrios Savva
+- wooden_display_shelves_01 (peça): James Ray Cock
+
+Quarto
+- ClassicNightstand_01 (peça): Kirill Sannikov
+- GothicBed_01 (peça): Kirill Sannikov
+- SchoolChair_01 (peça): Ethan Place
+- alarm_clock_01 (peça): Yann Kervran, James Ray Cock
+- denim_fabric (textura): Rob Tuytel
+- dirty_football (peça): Rohit Seervi
+- fancy_picture_frame_01 (peça): Rob Tuytel, Rico Cilliers
+- gingham_check (textura): colormass, Rico Cilliers
+- kloofendal_48d_partly_cloudy_puresky (céu): Greg Zaal, Jarod Guest
+- old_wooden_floor_01 (textura): Charlotte Baglioni, Dario Barresi
+- painted_wooden_cabinet_02 (peça): Kirill Sannikov
+- potted_plant_04 (peça): James Ray Cock
+- rubber_duck_toy (peça): Plat251
+- throw_pillows_01 (peça): Serhii Khromov
+- white_plaster_02 (textura): Rob Tuytel
+- wood_cabinet_worn_long (textura): Dimitrios Savva, Rico Cilliers
+
+Sala de aula
+- SchoolChair_01 (peça): Ethan Place
+- SchoolDesk_01 (peça): Ethan Place
+- food_apple_01 (peça): Oliver Harries
+- kloofendal_48d_partly_cloudy_puresky (céu): Greg Zaal, Jarod Guest
+- old_wooden_floor_01 (textura): Charlotte Baglioni, Dario Barresi
+- painted_wooden_chair_01 (peça): Kuutti Siitonen
+- potted_plant_04 (peça): James Ray Cock
+- wall_clock (peça): PierreB3D
+- white_plaster_02 (textura): Rob Tuytel
+- wood_cabinet_worn_long (textura): Dimitrios Savva, Rico Cilliers
+- wooden_bookshelf_worn (peça): Ulan Cabanilla
+- wooden_table_02 (peça): Serhii Khromov
+
+Escritório
+- GreenChair_01 (peça): Kirill Sannikov
+- binder_notebook (peça): DaDrood
+- cardboard_box_01 (peça): Rahul Chaudhary
+- classic_laptop (peça): Arrangemonk
+- desk_lamp_arm_01 (peça): Yann Kervran, Kuutti Siitonen
+- drawer_cabinet (peça): Ulan Cabanilla
+- medical_box (peça): Ulan Cabanilla
+- metal_office_desk (peça): Ulan Cabanilla
+- potted_plant_02 (peça): Rico Cilliers
+- potted_plant_04 (peça): James Ray Cock
+- qwantani_late_afternoon_puresky (céu): Greg Zaal, Jarod Guest
+- wall_clock (peça): PierreB3D
+- white_plaster_02 (textura): Rob Tuytel
+- wood_cabinet_worn_long (textura): Dimitrios Savva, Rico Cilliers
+- wood_floor_worn (textura): Dimitrios Savva
+
+Consultório
+- ceramic_vase_02 (peça): James Ray Cock
+- clipboard (peça): ProgrammerOnCoffee
+- denim_fabric (textura): Rob Tuytel
+- gingham_check (textura): colormass, Rico Cilliers
+- interior_tiles (textura): Charlotte Baglioni
+- kloofendal_48d_partly_cloudy_puresky (céu): Greg Zaal, Jarod Guest
+- long_white_tiles (textura): Jenelle van Heerden, Sergej Majboroda
+- medical_box (peça): Ulan Cabanilla
+- metal_stool_01 (peça): Ulan Cabanilla
+- painted_wooden_cabinet (peça): Kirill Sannikov
+- potted_plant_02 (peça): Rico Cilliers
+- potted_plant_04 (peça): James Ray Cock
+- vintage_microscope (peça): Luis José Fernández Rodríguez
+- wall_clock (peça): PierreB3D
+- wood_cabinet_worn_long (textura): Dimitrios Savva, Rico Cilliers
+
+Rua, de dia
+- arvore_rua (peça, reduzida aqui de jacaranda_tree): Rob Tuytel, Rico Cilliers
+- asphalt_04 (textura): Jenelle van Heerden, Sergej Majboroda
+- bananas (peça): Alexander Shulha
+- checkered_pavement_tiles (textura): Amal Kumar
+- clay_roof_tiles_02 (textura): Amal Kumar
+- concrete_floor_damaged_01 (textura): Rob Tuytel
+- covered_car (peça): MP
+- food_apple_01 (peça): Oliver Harries
+- industrial_wall_lamp (peça): Kuutti Siitonen
+- kloofendal_48d_partly_cloudy_puresky (céu): Greg Zaal, Jarod Guest
+- lemon (peça): Kuutti Siitonen
+- painted_wooden_bench (peça): Kirill Sannikov
+- patterned_cobblestone_02 (textura): Rob Tuytel
+- planter_box_01 (peça): James Ray Cock
+- potted_plant_02 (peça): Rico Cilliers
+- rollershutter_door (peça): MP
+- street_lamp_01 (peça): Josh Dean
+- white_plaster_02 (textura): Rob Tuytel
+- wicker_basket_01 (peça): Kuutti Siitonen
+- wood_table_worn (textura): Dimitrios Savva, Rico Cilliers
+- yellow_plaster (textura): Rob Tuytel
+
+Praça
+- arvore_rua (peça, reduzida aqui de jacaranda_tree): Rob Tuytel, Rico Cilliers
+- clay_roof_tiles_02 (textura): Amal Kumar
+- concrete_floor_damaged_01 (textura): Rob Tuytel
+- flower_gazania (peça): James Ray Cock, Jenelle van Heerden
+- kloofendal_48d_partly_cloudy_puresky (céu): Greg Zaal, Jarod Guest
+- leafy_grass (textura): Charlotte Baglioni
+- metal_trash_can (peça): GurJas Studios
+- painted_wooden_bench (peça): Kirill Sannikov
+- patterned_cobblestone_02 (textura): Rob Tuytel
+- planter_box_01 (peça): James Ray Cock
+- potted_plant_02 (peça): Rico Cilliers
+- street_lamp_01 (peça): Josh Dean
+- white_plaster_02 (textura): Rob Tuytel
+
+CÉU E REFLEXO
+- "night" do pacote @pmndrs/assets 1.7.0 (reflexo do ambiente): CC0 1.0
+
+PROGRAMAS QUE VÃO JUNTO
+- three.js 0.169: MIT · Copyright three.js authors
+- mp4-muxer 5.2.2: MIT · Copyright (c) 2023 Vanilagy (aviso dentro da página)
+- mp4box.js: BSD-3-Clause (texto completo no fim)
+- SDK oficial da Anthropic para JavaScript: MIT
+- cartoon-shorts-kit (medidas do personagem do 3D): MIT, aviso mantido no projeto
+- Letras Source Serif, Cinzel, Fraunces, EB Garamond, Inter, Lora, Oswald, Playfair Display, IBM Plex Mono e IBM Plex Sans: SIL Open Font License 1.1 (https://openfontlicense.org)
+
+- Ícones Lucide: ISC License, Copyright (c) Lucide Contributors
+
+SONS
+- Ambientes, passos, objetos e trilhas do 3D e do terror: feitos aqui por código, sem gravação de terceiros
+
+FEITO AQUI
+- Personagens, traço, 3D de terror, estilo criado e todos os desenhos: código próprio
+- As referências serviram só de régua. Nenhuma imagem, personagem, música ou texto delas está aqui.
+
+O motor não pode ir para repositório público.
+
+
+TEXTO DA LICENÇA DO MP4BOX.JS
+Copyright (c) 2012. Telecom ParisTech/TSI/MM/GPAC Cyril Concolato
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+    * Redistributions of source code must retain the above copyright
+      notice, this list of conditions and the following disclaimer.
+    * Redistributions in binary form must reproduce the above copyright
+      notice, this list of conditions and the following disclaimer in the
+      documentation and/or other materials provided with the distribution.
+    * Neither the name of the copyright holder nor the
+      names of its contributors may be used to endorse or promote products
+      derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL <COPYRIGHT HOLDER> BE LIABLE FOR ANY
+DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+TEXTO DA LICENÇA MIT (three.js, mp4-muxer, SDK da Anthropic, cartoon-shorts-kit)
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
