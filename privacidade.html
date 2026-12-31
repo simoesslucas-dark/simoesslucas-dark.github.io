@@ -15,7 +15,7 @@
 </header>
 <main>
   <h1>Política de Privacidade</h1>
-  <p class="upd">Última atualização: 26 de dezembro de 2026</p>
+  <p class="upd">Última atualização: 31 de dezembro de 2026</p>
 
   <p class="lead">Esta política explica quais dados as ferramentas da Umbra (Umbra Core, Sorge, Anima, Minos e Cerebi) acessam, para que usam, onde guardam e como você pode apagá-los. Ela segue a Lei Geral de Proteção de Dados (Lei 13.709/2018) e as regras do Google para apps que usam dados de contas do Google.</p>
 
@@ -48,19 +48,20 @@
 
   <h2>4. Onde os dados ficam</h2>
   <p>As ferramentas funcionam no seu navegador. Os dados do Google, as configurações e o cofre ficam guardados no próprio navegador, no seu aparelho. A Umbra não mantém um servidor com os seus dados do YouTube.</p>
-  <p>A Umbra tem dois servidores, os dois hospedados na Cloudflare:</p>
+  <p>A Umbra tem três servidores, todos hospedados na Cloudflare:</p>
   <ul>
     <li><b>Servidor de acesso</b> (acesso.umbradark.com.br): guarda o seu e-mail, nome, plano, validade e situação da assinatura, e os avisos de pagamento da Cakto. Quando você entra, ele confere com o Google qual é o seu e-mail e se ele tem assinatura ativa; o login do Google em si não fica guardado nele. Ele também entrega ao seu navegador um passe do Umbra Core, que vale por um dia e leva só o seu e-mail.</li>
     <li><b>Servidor do Umbra Core</b> (core.umbradark.com.br): recebe cada etapa da criação do canal, repassa à Anthropic com a sua chave do Claude e devolve a resposta ao seu navegador. Ele não grava em banco de dados o pedido, a resposta nem a sua chave. O andamento da criação volta para o seu navegador num pacote criptografado, que só esse servidor abre na etapa seguinte. Como todo serviço na internet, a Cloudflare mantém por poucos dias registros técnicos de cada acesso (hora, endereço e resultado) para segurança.</li>
+    <li><b>Servidor da Anima</b> (anima-api.umbradark.com.br): recebe o que você envia em cada etapa da criação do vídeo, repassa ao serviço que você conectou (Google Gemini, Anthropic ou Cloudflare) com a sua própria chave e devolve o resultado ao seu navegador. Ele não grava em banco de dados o pedido, a resposta nem as suas chaves. A Anima não acessa a sua conta do YouTube.</li>
   </ul>
   <p>Quando você usa um recurso que depende de outro serviço, o dado necessário vai direto para esse serviço:</p>
   <ul>
     <li><b>Google YouTube Data API e YouTube Analytics API</b>: leitura dos seus canais e envio dos vídeos que você publicar. O Umbra Core também consulta a YouTube Data API, com a chave da Umbra, em dois casos: para saber se um @ que você está pensando em usar está livre (vai apenas o @ a conferir) e, quando você usa <b>Modelar um canal</b>, para ler os dados públicos do canal de referência que você colou.</li>
     <li><b>Google Gemini</b>, com a sua própria chave: o Minos e a Anima enviam o vídeo para análise e recebem o resultado.</li>
-    <li><b>Anthropic (Claude)</b>, com a sua própria chave: o Umbra Core envia o que você escreveu e aprovou em cada etapa e recebe o conceito, os nomes, a identidade, os primeiros vídeos e a ficha do canal. A Anthropic informa que não usa para treinar modelos os dados enviados pela API comercial dela.</li>
+    <li><b>Anthropic (Claude)</b>, com a sua própria chave: o Umbra Core envia o que você escreveu e aprovou em cada etapa e recebe o conceito, os nomes, a identidade, os primeiros vídeos e a ficha do canal. A Anima envia os dados do vídeo de referência e o que você escolheu, e recebe o plano, o roteiro e as cenas. A Anthropic informa que não usa para treinar modelos os dados enviados pela API comercial dela.</li>
     <li><b>Cakto</b>: processa o pagamento da assinatura e nos avisa da compra, renovação, cancelamento ou reembolso.</li>
     <li><b>Cloudflare</b>: geração de imagens no Ateliê do Minos e na Anima, quando você escolhe esse motor. Recebe apenas o texto do pedido de imagem.</li>
-    <li><b>ElevenLabs</b>: geração de vozes na Anima, com a sua conta, recebendo apenas o texto a ser narrado.</li>
+    <li><b>ElevenLabs e Dark Planner</b>: geração de vozes na Anima, com a sua conta, recebendo apenas o texto a ser narrado.</li>
   </ul>
   <p>Nenhum dado obtido das APIs do Google é enviado a esses outros serviços, com três exceções, sempre por ação sua:</p>
   <ul>
@@ -69,16 +70,31 @@
 <li>quando você usa <b>Modelar um canal</b> no Umbra Core, os dados públicos do canal de referência que você colou vão, com a sua chave, para a Anthropic, só para montar o canal que você pediu: nome, descrição, país, idioma, número de inscritos e de vídeos e, de até 50 vídeos recentes, título, data, duração e visualizações. O Umbra Core mostra o canal encontrado e pede a sua confirmação antes. Esses dados ficam guardados no servidor do Umbra Core por até 6 horas, para não repetir a consulta. Nenhum dado da sua conta do YouTube nem do YouTube Analytics é enviado.</li>
   </ul>
 
-  <h2>5. Uso limitado dos dados do Google</h2>
+  <h2 id="protecao">5. Como protegemos os seus dados</h2>
+  <p>Usamos medidas técnicas e de organização para proteger os seus dados, em especial os que vêm da sua conta do Google:</p>
+  <ul>
+    <li><b>Criptografia no caminho:</b> as ferramentas falam com o Google e com os servidores da Umbra só por conexões criptografadas (HTTPS/TLS).</li>
+    <li><b>Criptografia no armazenamento:</b> o Cerebi guarda os seus canais, as estatísticas e as anotações num cofre criptografado com AES-256-GCM, no seu navegador. A chave do cofre é gerada a partir da sua senha mestra (PBKDF2 com SHA-256 e 310 mil repetições), que nunca sai do seu aparelho. Os dados da assinatura, no servidor de acesso, ficam num banco de dados criptografado em repouso com AES-256 pela Cloudflare.</li>
+    <li><b>Acesso do Google temporário:</b> a permissão que o Google entrega às ferramentas vale cerca de uma hora e fica só na aba aberta. Ela não é gravada nos servidores da Umbra. O servidor de acesso usa a do login apenas para confirmar o seu e-mail com o Google, sem guardar.</li>
+    <li><b>Mínimo necessário:</b> cada ferramenta pede só a permissão que usa. Só o Minos pode enviar vídeos, e apenas quando você aperta o botão.</li>
+    <li><b>Acesso restrito:</b> só o responsável pela Umbra acessa os dados de assinatura, por um painel protegido por senha. As senhas dos servidores ficam guardadas como segredos na Cloudflare, fora do código e do site.</li>
+    <li><b>Pagamentos:</b> são processados pela Cakto. Os dados do seu cartão não passam pela Umbra.</li>
+    <li><b>Se algo der errado:</b> em caso de incidente de segurança que possa trazer risco a você, avisaremos os usuários afetados e as autoridades, como manda a LGPD. Para relatar um problema de segurança, escreva para <a href="mailto:contato@umbradark.com.br">contato@umbradark.com.br</a>.</li>
+  </ul>
+  <div class="box" lang="en">
+    <p style="margin:0"><b>Data protection summary (English):</b> Security procedures are in place to protect the confidentiality of Google user data. Data is encrypted in transit (HTTPS/TLS). Google access tokens are short-lived, are kept only in the user's open browser tab and are not stored on Umbra servers. YouTube channel data and statistics in Cerebi are encrypted at rest in the user's browser with AES-256-GCM. Subscription records (e-mail, name, plan) are kept in a database encrypted at rest with AES-256, and only the service owner can access them. Google user data is never sold, used for advertising, or used to train AI models.</p>
+  </div>
+
+  <h2>6. Uso limitado dos dados do Google</h2>
   <div class="box">
     <p>O uso e a transferência, para qualquer outro app, de informações recebidas das APIs do Google pela Umbra seguem a <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de Dados do Usuário dos Serviços de API do Google</a>, incluindo os requisitos de Uso Limitado.</p>
     <p style="margin:0">Em especial: não vendemos esses dados; não os usamos para publicidade; não os usamos para treinar modelos de inteligência artificial; e ninguém lê esses dados, exceto com o seu consentimento expresso, quando a lei exigir ou para investigar abuso e segurança.</p>
   </div>
 
-  <h2>6. Por quanto tempo guardamos</h2>
+  <h2>7. Por quanto tempo guardamos</h2>
   <p>Os dados ficam no seu navegador até você apagá-los ou sair da conta. Dados de estatísticas do YouTube são atualizados ou apagados em até 30 dias, como pedem as políticas do YouTube. Vídeos enviados para análise não são guardados pela Umbra depois que a análise termina. O servidor do Umbra Core não guarda os pedidos; só os dados públicos de um canal de referência ficam nele, por até 6 horas; os canais criados ficam no seu navegador até você apagá-los. Os dados da assinatura ficam guardados enquanto ela existir e por até 5 anos depois, pelo tempo que a lei exige para registros de venda; você pode pedir a exclusão antes disso, salvo o que a lei obrigar a manter.</p>
 
-  <h2>7. Como apagar os seus dados e revogar o acesso</h2>
+  <h2>8. Como apagar os seus dados e revogar o acesso</h2>
   <ul>
     <li>Use a opção <b>Sair</b> da ferramenta, ou limpe os dados do site nas configurações do navegador, para apagar tudo o que está guardado no aparelho, inclusive os canais criados no Umbra Core e a sua chave do Claude.</li>
     <li>No Cerebi, use <b>Desconectar YouTube</b> no canal para apagar os dados do YouTube guardados dele.</li>
@@ -86,13 +102,13 @@
     <li>Peça a exclusão ou uma cópia dos seus dados pelo e-mail <a href="mailto:contato@umbradark.com.br">contato@umbradark.com.br</a>. Respondemos em até 15 dias.</li>
   </ul>
 
-  <h2>8. Seus direitos</h2>
+  <h2>9. Seus direitos</h2>
   <p>Pela LGPD, você pode pedir confirmação de que tratamos os seus dados, acesso, correção, exclusão, portabilidade e informação sobre com quem compartilhamos, além de retirar o seu consentimento a qualquer momento.</p>
 
-  <h2>9. Serviços do YouTube e do Google</h2>
+  <h2>10. Serviços do YouTube e do Google</h2>
   <p>A Umbra usa os Serviços de API do YouTube. Ao usá-la, você concorda com os <a href="https://www.youtube.com/t/terms">Termos de Serviço do YouTube</a>. O tratamento de dados pelo Google segue a <a href="https://policies.google.com/privacy">Política de Privacidade do Google</a>.</p>
 
-  <h2>10. Mudanças nesta política</h2>
+  <h2>11. Mudanças nesta política</h2>
   <p>Se esta política mudar, a data no topo será atualizada e, em mudanças importantes, avisaremos dentro das ferramentas.</p>
 </main>
 <footer><span>© 2026 Umbra</span><span><a href="index.html">Início</a> · <a href="termos.html">Termos de Uso</a></span></footer>
